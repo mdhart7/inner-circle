@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_09_28_130000) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_20_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -245,7 +245,9 @@ ActiveRecord::Schema[8.0].define(version: 2026_09_28_130000) do
     t.string "vote_type"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "voter_token"
     t.index ["post_id", "user_id"], name: "index_votes_on_post_id_and_user_id", unique: true
+    t.index ["post_id", "voter_token"], name: "index_votes_on_post_id_and_voter_token", unique: true, where: "(voter_token IS NOT NULL)"
   end
 
   add_foreign_key "circle_members", "users", column: "member_id", on_delete: :cascade
