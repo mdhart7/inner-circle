@@ -255,7 +255,8 @@
 
 
   <% if user_signed_in? %>
-    <%= form_with url: posts_path, method: :post, local: true, html: { multipart: true } do %>
+    <%= form_with url: posts_path, method: :post, local: true, html: { multipart: true, id: "new-post-form" } do %>
+      <%= hidden_field_tag :submission_token, SecureRandom.uuid %>
 
       <label class="upload-box">
         <div class="upload-icon-emoji">📸</div>
@@ -495,6 +496,36 @@
       updateCarouselHeight(track);
     }, { passive: true });
   });
+
+  // Posting can take a while (photos upload). Lock the form after the first tap
+  // so extra taps can't send the same post again.
+  const newPostForm = document.getElementById("new-post-form");
+  if (newPostForm) {
+    const resetPostButton = () => {
+      newPostForm.dataset.submitting = "false";
+      const button = newPostForm.querySelector(".post-btn");
+      if (button) {
+        button.disabled = false;
+        button.textContent = button.dataset.label || button.textContent;
+      }
+    };
+    newPostForm.querySelector(".post-btn").dataset.label = newPostForm.querySelector(".post-btn").textContent;
+    newPostForm.addEventListener("submit", (event) => {
+      if (newPostForm.dataset.submitting === "true") {
+        event.preventDefault();
+        return;
+      }
+      newPostForm.dataset.submitting = "true";
+      const button = newPostForm.querySelector(".post-btn");
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Posting... please wait";
+      }
+    });
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) resetPostButton();
+    });
+  }
 
   const imagesInput = document.getElementById("query-images-input");
   if (imagesInput) {

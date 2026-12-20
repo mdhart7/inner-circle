@@ -22,7 +22,7 @@ class PostsController < ApplicationController
     return redirect_to(root_path, alert: "Please choose at least one photo.") if images.blank?
 
     Poll.transaction do
-      poll = current_user.polls.create!
+      poll = current_user.polls.create!(submission_token: params[:submission_token].presence)
       images.each_with_index do |image, index|
         poll.posts.create!(
           post_params.merge(position: index, user: current_user, image: image)
@@ -31,6 +31,9 @@ class PostsController < ApplicationController
     end
 
     redirect_to root_path, notice: "Post created successfully."
+  rescue ActiveRecord::RecordNotUnique
+    # The same upload form was submitted more than once (double tap, slow upload).
+    redirect_to root_path, notice: "Your post is already on its way."
   rescue ActiveRecord::RecordInvalid => e
     redirect_to root_path, alert: e.record.errors.full_messages.to_sentence
   end

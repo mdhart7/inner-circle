@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_20_160000) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_20_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -67,6 +67,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_20_160000) do
     t.integer "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "submission_token"
+    t.index ["user_id", "submission_token"], name: "index_polls_on_user_id_and_submission_token", unique: true, where: "(submission_token IS NOT NULL)"
     t.index ["user_id"], name: "index_polls_on_user_id"
   end
 
