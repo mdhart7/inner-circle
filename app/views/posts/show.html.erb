@@ -46,6 +46,10 @@
   }
   .share-post-btn:hover, .comment-submit:hover { border-color: #00bfff; color: #fff; }
   .comments-section { margin-top: 20px; }
+  .comment-login { color: #999; font-size: 14px; }
+  .comment-login a, .join-cta a { color: #00bfff; text-decoration: none; }
+  .join-cta { margin-top: 20px; padding-top: 16px; border-top: 1px solid #333; color: #ccc; font-size: 14px; }
+  .join-cta strong { display: block; color: #fff; margin-bottom: 6px; }
   .comments-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
   .comment { color: #ddd; font-size: 14px; }
   .comment strong { color: #fff; }
@@ -57,9 +61,17 @@
 </style>
 
 <div class="nav-bar">
-  <%= link_to root_path, class: "nav-btn back-to-feed-link" do %>
-    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-    Back to Feed
+  <% if user_signed_in? %>
+    <%= link_to root_path, class: "nav-btn back-to-feed-link" do %>
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      Back to Feed
+    <% end %>
+  <% else %>
+    <%= link_to "Inner Circl", root_path, class: "nav-btn back-to-feed-link" %>
+    <span style="margin-left: auto; display: flex; gap: 16px;">
+      <%= link_to "Log in", new_user_session_path, class: "nav-btn" %>
+      <%= link_to "Sign up", new_user_registration_path, class: "nav-btn" %>
+    </span>
   <% end %>
 </div>
 
@@ -82,7 +94,7 @@
             <span id="no-votes-<%= post.id %>"><%= post.no_votes_count %></span> no
           </div>
           <div id="vote-status-<%= post.id %>" class="vote-status">
-            <% if (vote = post.user_vote(current_user)) %>
+            <% if (vote = post.user_vote(current_user, existing_voter_token)) %>
               You voted <%= vote.vote_type %>
             <% end %>
           </div>
@@ -93,11 +105,18 @@
                 <div class="comment"><strong><%= comment.user.full_name %>:</strong> <%= comment.body %></div>
               <% end %>
             </div>
-            <form class="comment-form" onsubmit="return addComment(event, <%= post.id %>)">
-              <input type="text" class="comment-input" id="comment-input-<%= post.id %>"
-                     placeholder="Add a comment..." maxlength="300" required>
-              <button type="submit" class="comment-submit">Post</button>
-            </form>
+            <% if user_signed_in? %>
+              <form class="comment-form" onsubmit="return addComment(event, <%= post.id %>)">
+                <input type="text" class="comment-input" id="comment-input-<%= post.id %>"
+                       placeholder="Add a comment..." maxlength="300" required>
+                <button type="submit" class="comment-submit">Post</button>
+              </form>
+            <% else %>
+              <p class="comment-login">
+                <%= link_to "Log in", new_user_session_path %> or
+                <%= link_to "sign up", new_user_registration_path %> to comment.
+              </p>
+            <% end %>
           </section>
         </article>
       <% end %>
@@ -118,6 +137,13 @@
   </div>
   <div class="post-author">Posted by <%= @post.user.full_name %></div>
   <button type="button" class="share-post-btn" onclick="sharePost()">Share post</button>
+  <% unless user_signed_in? %>
+    <div class="join-cta">
+      <strong>Want your friends to vote on your photos?</strong>
+      <%= link_to "Create a free account", new_user_registration_path %> &middot;
+      <%= link_to "Log in", new_user_session_path %>
+    </div>
+  <% end %>
 </main>
 
 <script>

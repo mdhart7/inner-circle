@@ -1,5 +1,5 @@
 class PostsController < ApplicationController
-  before_action :authenticate_user!, only: [ :show, :create, :update, :destroy, :vote, :cover ]
+  before_action :authenticate_user!, only: [ :create, :update, :destroy, :cover ]
   before_action :set_post, only: [ :update, :destroy ]
 
   def index
@@ -8,7 +8,6 @@ class PostsController < ApplicationController
 
   def show
     @post = Post.includes(:user, :votes, comments: :user).find(params[:id])
-    return head :not_found unless can_see_post?(@post)
 
     @posts = if @post.poll
       @post.poll.posts.includes(:user, :votes, comments: :user).to_a
@@ -56,9 +55,8 @@ class PostsController < ApplicationController
 
   def vote
     post = Post.find(params[:id])
-    return render json: { error: "Not authorized" }, status: :forbidden unless can_see_post?(post)
 
-    vote = post.votes.find_or_initialize_by(user: current_user)
+    vote = voter_vote_for(post)
     vote.vote_type = params[:vote_type]
 
     if vote.save
@@ -97,6 +95,15 @@ class PostsController < ApplicationController
   end
 
   private
+
+  # Logged-in people vote as themselves; everyone else votes as their browser.
+  def voter_vote_for(post)
+    if current_user
+      post.votes.find_or_initialize_by(user_id: current_user.id)
+    else
+      post.votes.find_or_initialize_by(user_id: nil, voter_token: voter_token)
+    end
+  end
 
   def can_see_poll?(poll)
     poll.user_id == current_user.id || current_user.circle_friends_ids.include?(poll.user_id)

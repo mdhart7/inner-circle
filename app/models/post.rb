@@ -50,8 +50,17 @@ class Post < ApplicationRecord
     url.sub("/upload/", "/upload/c_fill,w_#{size},h_#{size},q_auto,f_auto/")
   end
 
-  def user_vote(current_user)
-    return nil unless current_user
-    votes.loaded? ? votes.find { |vote| vote.user_id == current_user.id } : votes.find_by(user_id: current_user.id)
+  def user_vote(current_user, voter_token = nil)
+    return nil unless current_user || voter_token.present?
+
+    if votes.loaded?
+      votes.find do |vote|
+        current_user ? vote.user_id == current_user.id : (vote.user_id.nil? && vote.voter_token == voter_token)
+      end
+    elsif current_user
+      votes.find_by(user_id: current_user.id)
+    else
+      votes.find_by(user_id: nil, voter_token: voter_token)
+    end
   end
 end
