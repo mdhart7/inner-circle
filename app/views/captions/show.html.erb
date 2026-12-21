@@ -1,0 +1,86 @@
+<style>
+  .nav-bar {
+    display: flex; justify-content: flex-start; align-items: center;
+    padding: 20px; border-bottom: 1px solid #333; background-color: #000;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-btn { background: none; border: none; color: #999; cursor: pointer; font-size: 14px; text-decoration: none; }
+  .nav-btn:hover { color: #fff; }
+
+  .inner-container { max-width: 600px; margin: 0 auto; padding: 20px; }
+  .page-title { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .page-subtitle { color: #999; margin-bottom: 25px; }
+
+  .cap-box { background: #111; border: 1px solid #333; padding: 20px; border-radius: 20px; margin-bottom: 20px; }
+  .cap-label { font-weight: 600; margin: 0 0 8px; display: block; }
+  .cap-hint { color: #888; font-weight: 400; font-size: 13px; }
+  .cap-section { margin-bottom: 20px; }
+  .cap-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cap-chip {
+    background: #1a1a1a; color: #ddd; border: 1px solid #444; border-radius: 999px;
+    padding: 9px 14px; font-size: 14px; cursor: pointer;
+  }
+  .cap-chip.selected { background: #00bfff; border-color: #00bfff; color: #000; font-weight: 700; }
+  .cap-input {
+    width: 100%; box-sizing: border-box; padding: 12px; border-radius: 12px;
+    background: #1a1a1a; border: 1px solid #444; color: #fff; font-size: 16px;
+  }
+  .cap-go {
+    width: 100%; padding: 14px; border-radius: 12px; border: none; cursor: pointer;
+    background: #00bfff; color: #000; font-weight: 700; font-size: 16px;
+  }
+  .cap-results { margin-top: 20px; display: none; }
+  .cap-results.show { display: block; }
+  .cap-option {
+    display: block; width: 100%; text-align: left; background: #111; color: #fff;
+    border: 1px solid #333; border-radius: 14px; padding: 14px; margin-bottom: 10px;
+    font-size: 16px; line-height: 1.4; cursor: pointer;
+  }
+  .cap-option:active { background: #1d1d1d; }
+  .cap-option small { display: block; color: #00bfff; margin-top: 6px; font-size: 12px; }
+  .cap-more {
+    width: 100%; padding: 12px; border-radius: 12px; background: #1a1a1a;
+    border: 1px solid #444; color: #fff; font-size: 15px; cursor: pointer;
+  }
+</style>
+
+<div class="nav-bar">
+  <%= link_to root_path, class: "nav-btn back-to-feed-link" do %>
+    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    Back to Feed
+  <% end %>
+</div>
+
+<div class="inner-container" data-controller="captions">
+  <h1 class="page-title">Caption Generator</h1>
+  <p class="page-subtitle">Pick a vibe and an occasion, add anything else you want, and get options. Tap one to copy it. Everything is optional.</p>
+
+  <div class="cap-box">
+    <div class="cap-section">
+      <span class="cap-label">Vibe</span>
+      <div class="cap-chips" data-captions-target="vibes"></div>
+    </div>
+
+    <div class="cap-section">
+      <span class="cap-label">Occasion</span>
+      <div class="cap-chips" data-captions-target="occasions"></div>
+    </div>
+
+    <div class="cap-section">
+      <label class="cap-label" for="cap-place">Location <span class="cap-hint">(city, place, country; leave blank if none)</span></label>
+      <input id="cap-place" class="cap-input" type="text" placeholder="e.g. Miami" autocomplete="off" data-captions-target="place">
+    </div>
+
+    <div class="cap-section">
+      <span class="cap-label">Main color <span class="cap-hint">(optional)</span></span>
+      <div class="cap-chips" data-captions-target="colors"></div>
+    </div>
+
+    <button type="button" class="cap-go" data-action="click->captions#generate">Give me captions</button>
+  </div>
+
+  <div class="cap-results" data-captions-target="results">
+    <div data-captions-target="list"></div>
+    <button type="button" class="cap-more" data-action="click->captions#generate">Shuffle for more</button>
+  </div>
+</div>
