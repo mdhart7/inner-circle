@@ -284,6 +284,31 @@ const OCCASIONS = {
       "Birthday in {place}, let's go."
     ]
   },
+  food: {
+    label: "Food / drinks",
+    lines: [
+      "Table for one, thank you.",
+      "Good food, better company.",
+      "Reservation made, standards high.",
+      "Eat well, live well."
+    ],
+    place: [
+      "Eating well in {place}.",
+      "{place} on the menu."
+    ]
+  },
+  back: {
+    label: "Been a minute",
+    lines: [
+      "Been a minute, still got it.",
+      "Missed me? Don't answer that.",
+      "Gone quiet, not gone."
+    ],
+    place: [
+      "Back from {place}.",
+      "Resurfacing after {place}."
+    ]
+  },
   outfit: {
     label: "Outfit / fit",
     lines: [
@@ -301,6 +326,135 @@ const OCCASIONS = {
     ]
   }
 }
+
+
+// Miles's own captions. [text, vibes, occasions]. Empty list = fits anything.
+const BANK = [
+  [ "Better him than me", [ "funny", "mysterious" ], [] ],
+  [ "Back by popular demand", [ "confident", "funny" ], [ "back", "dump" ] ],
+  [ "Better and wiser", [ "sentimental", "confident" ], [ "birthday", "update" ] ],
+  [ "Two birds one stone", [ "confident" ], [] ],
+  [ "For the love of all things chrome", [ "confident" ], [ "because" ] ],
+  [ "The road less traveled", [ "mysterious", "sentimental" ], [ "trip", "update" ] ],
+  [ "Sundays best", [ "soft", "clean", "sentimental" ], [ "outfit", "because", "food" ] ],
+  [ "Energy shifter", [ "mysterious", "confident" ], [] ],
+  [ "Part of the game", [ "mysterious", "confident" ], [] ],
+  [ "Boston's finest", [ "confident", "sentimental" ], [ "because", "outfit" ] ],
+  [ "Birth of the cool", [ "confident" ], [ "birthday", "outfit" ] ],
+  [ "Lisan Al Gaib", [ "mysterious" ], [] ],
+  [ "Simple as that", [ "clean", "soft" ], [] ],
+  [ "A beautiful mind", [ "sentimental", "confident" ], [] ],
+  [ "Due at 11:59", [ "funny" ], [ "back", "milestone" ] ],
+  [ "Too late to drop out", [ "funny", "confident" ], [ "milestone" ] ],
+  [ "The question and the answer", [ "mysterious", "confident" ], [] ],
+  [ "Layers upon layers", [ "mysterious", "clean" ], [ "outfit", "dump" ] ],
+  [ "Sun and rain", [ "sentimental", "soft" ], [ "dump", "trip" ] ],
+  [ "Work hard, fit harder", [ "confident", "funny" ], [ "outfit" ] ],
+  [ "Second to none", [ "confident" ], [ "milestone", "outfit" ] ],
+  [ "It's nothing personal", [ "mysterious", "funny" ], [] ],
+  [ "Keep the family close", [ "sentimental" ], [ "dump", "birthday" ] ],
+  [ "Currently", [ "clean", "soft" ], [ "dump", "because" ] ],
+  [ "Live and direct", [ "confident" ], [ "night", "update" ] ],
+  [ "Thank me later", [ "confident", "funny" ], [] ],
+  [ "Thank me now", [ "confident", "funny" ], [ "outfit", "dump" ] ],
+  [ "Nothing was the same", [ "sentimental", "mysterious" ], [ "update", "milestone" ] ],
+  [ "Not worried about fitting in when you're custom made", [ "confident" ], [ "outfit" ] ],
+  [ "No rain, no flowers", [ "sentimental", "soft" ], [ "milestone", "update" ] ],
+  [ "8 more than 92", [ "confident", "funny" ], [] ],
+  [ "Water your flowers", [ "soft", "sentimental", "clean" ], [ "because", "update" ] ],
+  [ "Thought it was luck, then I did it again", [ "confident" ], [ "milestone" ] ],
+  [ "Used to this", [ "confident" ], [ "milestone", "night" ] ],
+  [ "Euro stepping like Ginobili did", [ "funny", "confident" ], [ "outfit", "night" ] ],
+  [ "Not new to this", [ "confident" ], [ "milestone", "night" ] ],
+  [ "Burning bread like I'm making toast", [ "funny" ], [ "food", "because" ] ],
+  [ "Au revoir", [ "funny", "mysterious" ], [ "trip", "night" ] ],
+  [ "Ls come with a V", [ "funny" ], [ "milestone", "update" ] ],
+  [ "Championship celebrations during regular season", [ "confident", "funny" ], [ "milestone", "night", "birthday" ] ],
+  [ "Got a nice ring to it", [ "funny", "confident" ], [ "milestone", "update" ] ],
+  [ "Put a ring on it", [ "funny", "confident" ], [ "milestone", "update" ] ],
+  [ "Top striker like Mbappé", [ "confident", "funny" ], [ "outfit", "milestone" ] ],
+  [ "Once in a lifetime, till I say I want it twice", [ "confident" ], [ "birthday", "milestone" ] ],
+  [ "02", [ "mysterious" ], [] ],
+  [ "Banners ready", [ "confident" ], [ "milestone", "birthday" ] ],
+  [ "My life's a completed checklist", [ "confident" ], [ "milestone", "update" ] ],
+  [ "How can I address you when you don't own property", [ "funny", "confident" ], [] ],
+  [ "No secret", [ "mysterious", "confident" ], [] ],
+  [ "With all due respect, my respect due", [ "confident" ], [] ],
+  [ "Live a little", [ "soft", "sentimental", "funny" ], [ "night", "trip", "dump", "because" ] ],
+  [ "I'd hate me too", [ "funny", "confident" ], [] ],
+  [ "Keep it lowkey", [ "mysterious", "clean" ], [ "night", "because" ] ],
+  [ "WWMD", [ "funny", "confident" ], [] ],
+  [ "Homer hanging on my neck", [ "funny", "mysterious" ], [ "outfit" ] ],
+  [ "Free throws", [ "funny", "confident" ], [] ],
+  [ "To whom it may concern", [ "confident", "mysterious" ], [ "update", "milestone", "back" ] ],
+  [ "I am > I was", [ "sentimental", "confident" ], [ "update", "milestone", "birthday" ] ],
+  [ "Feelings mutual", [ "sentimental", "soft" ], [ "because", "dump" ] ],
+  [ "Flights booked", [ "confident", "funny" ], [ "trip", "update" ] ],
+  [ "Hazy", [ "mysterious", "soft" ], [ "night", "dump" ] ],
+  [ "Phenom", [ "confident" ], [ "milestone", "outfit" ] ],
+  // Fit / dump
+  [ "Is my color", [ "confident" ], [ "outfit" ], "color" ],
+  [ "Just so you know", [ "confident", "mysterious" ], [ "dump", "outfit", "update" ] ],
+  [ "A gentle reminder", [ "soft", "clean" ], [ "dump", "outfit", "because" ] ],
+  [ "Law of attraction", [ "confident", "soft" ], [ "outfit", "update", "dump" ] ],
+  [ "Not an era, it's my life", [ "confident" ], [ "dump", "update", "outfit" ] ],
+  [ "As good as it gets", [ "confident", "sentimental" ], [ "dump", "night", "trip" ] ],
+  [ "Dress code", [ "confident", "clean" ], [ "outfit", "night" ] ],
+  [ "Who better than she", [ "confident" ], [ "outfit", "birthday" ] ],
+  [ "Focus on me", [ "confident" ], [ "outfit", "birthday", "dump" ] ],
+  [ "The main focus", [ "confident" ], [ "outfit", "milestone" ] ],
+  [ "Memory haul", [ "sentimental" ], [ "dump", "trip" ] ],
+  [ "Doing better", [ "sentimental", "confident" ], [ "update", "dump" ] ],
+  [ "Doing well", [ "sentimental", "confident" ], [ "update", "dump" ] ],
+  [ "Out of reach", [ "confident", "mysterious" ], [ "outfit", "night" ] ],
+  [ "Welcome to my world", [ "confident", "mysterious" ], [ "dump", "update" ] ],
+  // Brunch / lunch / drinks
+  [ "Pour decisions", [ "funny" ], [ "food", "night" ] ],
+  [ "Today's menu", [ "funny", "clean" ], [ "food" ] ],
+  [ "Only shade I tolerate is shades of pink and green", [ "funny", "confident" ], [ "outfit" ] ],
+  [ "On Wednesdays", [ "funny", "mysterious" ], [ "outfit", "because" ] ],
+  [ "Pink tape", [ "funny", "mysterious" ], [ "outfit" ] ],
+  [ "Red + white", [ "confident", "clean" ], [ "outfit" ] ],
+  [ "Seeing green", [ "funny", "confident" ], [ "outfit" ] ],
+  // Going out
+  [ "Life is good, can't you tell?", [ "confident", "sentimental" ], [ "night", "trip", "birthday" ] ],
+  // Travel
+  [ "Here > there", [ "funny", "confident" ], [ "trip" ] ],
+  [ "There > here", [ "funny", "confident" ], [ "trip" ] ],
+  [ "Sincerely", [ "mysterious", "sentimental" ], [ "trip", "dump" ] ],
+  [ "Lost files", [ "mysterious", "sentimental" ], [ "trip", "dump" ] ],
+  [ "Going places", [ "confident" ], [ "trip", "update" ] ],
+  [ "Just needed some space", [ "soft", "mysterious" ], [ "trip" ] ],
+  [ "How's the view", [ "confident", "funny" ], [ "trip" ] ],
+  [ "Working remote", [ "funny", "clean" ], [ "trip" ] ],
+  [ "Why I haven't replied", [ "funny" ], [ "trip", "back" ] ],
+  [ "Checked out", [ "funny", "mysterious" ], [ "trip" ] ],
+  // Haven't posted / post and archive
+  [ "Worth the wait", [ "confident" ], [ "back" ] ],
+  [ "What you missed", [ "funny", "confident" ], [ "back", "dump" ] ],
+  [ "Texts go green", [ "funny" ], [ "back", "trip" ] ],
+  [ "Recap", [ "clean" ], [ "back", "dump" ] ],
+  // Birthday
+  [ "+1", [ "confident", "funny" ], [ "birthday" ] ]
+]
+
+// Lines in Miles's style that use a place or a color.
+const PLACE_LINES = [
+  "From {place} with love",
+  "{place} > here",
+  "Here > {place}",
+  "Going places: {place}",
+  "{place}, checked out",
+  "Lost files: {place}"
+]
+
+const COLOR_STYLE_LINES = [
+  "{color} is my color",
+  "Feeling {color}",
+  "Seeing {color}",
+  "{color} era, no notes",
+  "{color} + white"
+]
 
 const COLORS = {
   black: "Black", white: "White", cream: "Cream", brown: "Brown", red: "Red",
@@ -368,59 +522,66 @@ export default class extends Controller {
   generate() {
     const place = this.placeTarget.value.trim()
     const color = this.color ? COLORS[this.color] : null
-    const vibe = this.vibe ? VIBES[this.vibe] : null
-    const occasion = this.occasion ? OCCASIONS[this.occasion] : null
+    const vibeKey = this.vibe
+    const occKey = this.occasion
+    const vibe = vibeKey ? VIBES[vibeKey] : null
+    const occasion = occKey ? OCCASIONS[occKey] : null
 
-    // Build themed pools. Each pool is shuffled, then we deal from them in turn
-    // so every choice the person made shows up in the results.
-    const pools = []
-    if (vibe) pools.push(shuffle(vibe.lines))
-    if (occasion) pools.push(shuffle(occasion.lines))
-    if (place) {
-      const placeLines = []
-      if (vibe) placeLines.push(...vibe.place)
-      if (occasion) placeLines.push(...occasion.place)
-      if (!vibe && !occasion) placeLines.push(...Object.values(VIBES).flatMap((v) => v.place))
-      pools.push(shuffle(placeLines).map((line) => line.replaceAll("{place}", place)))
+    // 1) Miles's own bank, best matches first.
+    const own = shuffle(BANK.filter((entry) => entry[3] !== "color"))
+    const score = (entry) => {
+      const vibeHit = vibeKey && entry[1].includes(vibeKey)
+      const occHit = occKey && entry[2].includes(occKey)
+      const anyOcc = entry[2].length === 0
+      if (vibeHit && occHit) return 4
+      if (occHit) return 3
+      if (vibeHit && (anyOcc || !occKey)) return 3
+      if (vibeHit) return 2
+      if (!vibeKey && !occKey) return 1
+      return 0
     }
+    const ranked = own
+      .map((entry) => [ score(entry), entry[0] ])
+      .filter((pair) => pair[0] > 0)
+      .sort((a, b) => b[0] - a[0])
+      .map((pair) => pair[1])
+    const ownPicks = ranked.slice(0, 5)
+
+    // 2) Place and color lines in the same style.
+    const extras = []
+    if (place) shuffle(PLACE_LINES).slice(0, 2).forEach((l) => extras.push(l.replaceAll("{place}", place)))
     if (color) {
-      pools.push(shuffle(COLOR_LINES).map((line) => line.replaceAll("{color}", color)))
+      extras.push(`${color} is my color`)
+      shuffle(COLOR_STYLE_LINES).slice(0, 1).forEach((l) => extras.push(l.replaceAll("{color}", color)))
     }
-    if (!vibe) {
-      // No vibe picked: mix a little of everything.
-      const mixed = Object.values(VIBES).flatMap((v) => v.lines)
-      pools.push(shuffle(mixed))
+
+    // 3) A few longer fresh lines to round out the list.
+    const fresh = []
+    if (vibe) fresh.push(...vibe.lines)
+    if (occasion) fresh.push(...occasion.lines)
+    if (!vibe && !occasion) fresh.push(...Object.values(VIBES).flatMap((v) => v.lines))
+    if (place) {
+      const pl = []
+      if (vibe) pl.push(...vibe.place)
+      if (occasion) pl.push(...occasion.place)
+      shuffle(pl).slice(0, 1).forEach((l) => fresh.unshift(l.replaceAll("{place}", place)))
     }
-    if (!occasion && !vibe) pools.push(shuffle(GENERIC))
 
     const target = 8
     const picked = []
     const seen = new Set()
-    let guard = 0
-    while (picked.length < target && guard < 500) {
-      guard++
-      let progressed = false
-      for (const pool of pools) {
-        if (picked.length >= target) break
-        while (pool.length) {
-          const line = pool.shift()
-          if (!seen.has(line)) {
-            seen.add(line)
-            picked.push(line)
-            progressed = true
-            break
-          }
-        }
-      }
-      if (!progressed) break
+    const add = (line) => {
+      const key = line.toLowerCase()
+      if (!seen.has(key) && picked.length < target) { seen.add(key); picked.push(line) }
     }
+    extras.forEach(add)
+    ownPicks.forEach(add)
+    shuffle(fresh).slice(0, 2).forEach(add)
+    // Top up if there weren't enough matches.
+    ranked.slice(5).forEach(add)
+    shuffle(fresh).forEach(add)
 
-    const emojiSet = vibe ? vibe.emoji : [ "✨", "🤍", "📷", "🔥" ]
-    const finals = shuffle(picked).map((line) => {
-      return Math.random() < 0.5 ? `${line} ${emojiSet[Math.floor(Math.random() * emojiSet.length)]}` : line
-    })
-
-    this.renderResults(finals)
+    this.renderResults(shuffle(picked))
   }
 
   renderResults(captions) {
