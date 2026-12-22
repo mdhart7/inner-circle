@@ -687,7 +687,9 @@ const BANK = [
   [ "Sugar-coated", [ "soft", "funny" ], [ "food", "outfit", "dump" ] ],
   [ "So far so good", [ "soft", "confident" ], [ "update", "dump", "because" ] ],
   [ "Color theory", [ "creative", "clean" ], [ "outfit", "dump" ] ],
-  [ "Color wheel", [ "creative", "clean" ], [ "outfit", "dump" ] ]
+  [ "Color wheel", [ "creative", "clean" ], [ "outfit", "dump" ] ],
+  [ "The silver lining", [ "soft", "sentimental" ], [ "update", "because", "dump" ] ],
+  [ "Going on __", [ "confident", "funny" ], [ "birthday" ] ]
 ]
 
 // Lines in Miles's style that use a place or a color.
