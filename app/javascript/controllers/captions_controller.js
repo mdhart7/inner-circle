@@ -144,28 +144,77 @@ const VIBES = {
     ]
   },
   drake: {
-    label: "Drake-style",
+    label: "Drake",
     emoji: [ "🦉", "🌙", "🥂", "💯" ],
     lines: [
-      "Late nights, clear head, bigger plans.",
-      "Quiet about it, loud on the results.",
-      "Same circle, better year.",
       "Reflecting between the wins.",
-      "The goal never changed, the budget did.",
-      "Moving different because I decided to.",
       "Real ones know, the rest can watch.",
       "Too focused to celebrate loudly.",
       "Not the same as last year, and not done yet.",
-      "Money's tight, standards aren't.",
       "Humble in public, hungry in private.",
       "They counted me out, I kept the receipts.",
-      "Thinking out loud at 2 a.m.",
-      "Said I'd make it, so I'm making it."
+      "Thinking out loud at 2 a.m."
     ],
     place: [
       "Late night in {place}, thinking about the next move.",
       "{place} after midnight hits different.",
       "{place}, where the plan came together."
+    ]
+  },
+  scenery: {
+    label: "Scenery",
+    emoji: [ "🌅", "🌿", "🌊", "✨" ],
+    lines: [
+      "Golden hour did the work.",
+      "The view needed no filter.",
+      "Worth the walk.",
+      "Quiet places, loud memories.",
+      "Skies like this don't wait.",
+      "Found the good light.",
+      "Nature's best set design.",
+      "Blue hour, full heart."
+    ],
+    place: [
+      "The view in {place}.",
+      "{place} in good light.",
+      "Found this corner of {place}."
+    ]
+  },
+  creative: {
+    label: "Creative",
+    emoji: [ "🎞️", "📷", "🎨", "✨" ],
+    lines: [
+      "Frame by frame.",
+      "Made this one slowly.",
+      "Shot it the way I saw it.",
+      "Work in progress, always.",
+      "Composition over everything.",
+      "Light, shadow, repeat.",
+      "A scene I couldn't leave alone.",
+      "Notes from the editing room."
+    ],
+    place: [
+      "Shot in {place}.",
+      "Scouting {place}.",
+      "A frame from {place}."
+    ]
+  },
+  group: {
+    label: "Group",
+    emoji: [ "🫶", "👯", "🥂", "📸" ],
+    lines: [
+      "Better together, always.",
+      "Full table, full hearts.",
+      "Same crew, better stories.",
+      "Group project, A+.",
+      "My people, my favorite place.",
+      "Everyone showed up and showed out.",
+      "Core group, core memories.",
+      "The squad is complete."
+    ],
+    place: [
+      "The crew takes {place}.",
+      "Everybody in {place}."
     ]
   }
 }
@@ -194,7 +243,6 @@ const OCCASIONS = {
       "Night out, no regrets.",
       "Dressed up, going out, home late.",
       "Good music, good company, good night.",
-      "The group chat made the plan.",
       "Lights low, spirits high.",
       "Out past my bedtime and it was worth it.",
       "Tonight was the plan."
@@ -225,7 +273,7 @@ const OCCASIONS = {
     lines: [
       "Quick life update: doing better than ever.",
       "New chapter, same me, better pages.",
-      "Big things coming, more soon.",
+      "More soon.",
       "Plot twist: it worked out.",
       "Starting something new and I'm excited.",
       "A lot has changed and I'm grateful for it.",
@@ -313,7 +361,6 @@ const OCCASIONS = {
     label: "Outfit / fit",
     lines: [
       "The fit did the talking.",
-      "Dress for the mood you want.",
       "Fit check, passed.",
       "Got dressed, got confident.",
       "When the outfit comes together just right.",
@@ -336,7 +383,7 @@ const BANK = [
   [ "Two birds one stone", [ "confident" ], [] ],
   [ "For the love of all things chrome", [ "confident" ], [ "because" ] ],
   [ "The road less traveled", [ "mysterious", "sentimental" ], [ "trip", "update" ] ],
-  [ "Sundays best", [ "soft", "clean", "sentimental" ], [ "outfit", "because", "food" ] ],
+  [ "Sundays best", [ "soft", "clean", "sentimental" ], [ "outfit" ] ],
   [ "Energy shifter", [ "mysterious", "confident" ], [] ],
   [ "Part of the game", [ "mysterious", "confident" ], [] ],
   [ "Boston's finest", [ "confident", "sentimental" ], [ "because", "outfit" ] ],
@@ -347,7 +394,7 @@ const BANK = [
   [ "Due at 11:59", [ "funny" ], [ "back", "milestone" ] ],
   [ "Too late to drop out", [ "funny", "confident" ], [ "milestone" ] ],
   [ "The question and the answer", [ "mysterious", "confident" ], [] ],
-  [ "Layers upon layers", [ "mysterious", "clean" ], [ "outfit", "dump" ] ],
+  [ "Layers on layers", [ "mysterious", "clean" ], [ "outfit", "dump" ] ],
   [ "Sun and rain", [ "sentimental", "soft" ], [ "dump", "trip" ] ],
   [ "Work hard, fit harder", [ "confident", "funny" ], [ "outfit" ] ],
   [ "Second to none", [ "confident" ], [ "milestone", "outfit" ] ],
@@ -364,7 +411,7 @@ const BANK = [
   [ "Water your flowers", [ "soft", "sentimental", "clean" ], [ "because", "update" ] ],
   [ "Thought it was luck, then I did it again", [ "confident" ], [ "milestone" ] ],
   [ "Used to this", [ "confident" ], [ "milestone", "night" ] ],
-  [ "Euro stepping like Ginobili did", [ "funny", "confident" ], [ "outfit", "night" ] ],
+  [ "Euro stepping like Ginobili did", [ "funny", "confident" ], [ "trip" ] ],
   [ "Not new to this", [ "confident" ], [ "milestone", "night" ] ],
   [ "Burning bread like I'm making toast", [ "funny" ], [ "food", "because" ] ],
   [ "Au revoir", [ "funny", "mysterious" ], [ "trip", "night" ] ],
@@ -400,7 +447,6 @@ const BANK = [
   [ "Not an era, it's my life", [ "confident" ], [ "dump", "update", "outfit" ] ],
   [ "As good as it gets", [ "confident", "sentimental" ], [ "dump", "night", "trip" ] ],
   [ "Dress code", [ "confident", "clean" ], [ "outfit", "night" ] ],
-  [ "Who better than she", [ "confident" ], [ "outfit", "birthday" ] ],
   [ "Focus on me", [ "confident" ], [ "outfit", "birthday", "dump" ] ],
   [ "The main focus", [ "confident" ], [ "outfit", "milestone" ] ],
   [ "Memory haul", [ "sentimental" ], [ "dump", "trip" ] ],
@@ -436,6 +482,51 @@ const BANK = [
   [ "Recap", [ "clean" ], [ "back", "dump" ] ],
   // Birthday
   [ "+1", [ "confident", "funny" ], [ "birthday" ] ],
+  // Added from Miles's dump list
+  [ "Quiet about it, loud on the results", [ "drake" ], [ "milestone" ] ],
+  [ "Might delete later", [ "funny" ], [ "dump", "because", "night" ] ],
+  [ "Eyes up here", [ "funny", "confident" ], [ "outfit", "dump" ] ],
+  [ "However you want to frame it", [ "confident", "creative" ], [ "dump", "outfit", "update" ] ],
+  [ "My pleasure", [ "confident", "funny" ], [ "outfit", "dump" ] ],
+  [ "Didn't do much", [ "funny", "soft" ], [ "dump", "because" ] ],
+  [ "Nothing much. What's up with you?", [ "funny" ], [ "dump", "because" ] ],
+  [ "Class act", [ "confident", "clean" ], [ "outfit", "night" ] ],
+  [ "Bits of life", [ "soft", "creative", "sentimental" ], [ "dump" ] ],
+  [ "Made you look", [ "funny", "confident" ], [ "outfit", "dump" ] ],
+  [ "Proof of existence", [ "funny", "creative" ], [ "dump", "back" ] ],
+  [ "Too good to gatekeep", [ "confident", "funny" ], [ "dump", "food", "trip" ] ],
+  [ "The usual", [ "clean", "funny" ], [ "because", "food", "dump" ] ],
+  [ "Change of scenery", [ "scenery", "soft" ], [ "trip", "update" ] ],
+  [ "Out and about", [ "soft", "funny" ], [ "because", "dump", "night" ] ],
+  [ "My camera roll", [ "creative", "funny" ], [ "dump" ] ],
+  [ "Photo buffet", [ "funny", "creative" ], [ "dump", "food" ] ],
+  [ "Random but me", [ "funny", "soft" ], [ "dump", "because" ] ],
+  [ "Random but mine", [ "funny", "soft" ], [ "dump", "because" ] ],
+  [ "Exactly where I want to be", [ "sentimental", "confident", "scenery" ], [ "trip", "update", "because" ] ],
+  [ "Different air", [ "scenery", "soft" ], [ "trip" ] ],
+  [ "Just me", [ "clean", "mysterious" ], [ "because", "outfit" ] ],
+  [ "Nothing to explain", [ "mysterious", "confident" ], [ "because", "outfit", "update" ] ],
+  [ "The world is yours", [ "confident", "sentimental" ], [ "trip", "milestone" ] ],
+  [ "Here and there", [ "scenery", "funny" ], [ "trip", "dump" ] ],
+  [ "Don't mind me", [ "funny", "mysterious" ], [ "dump", "because", "outfit" ] ],
+  [ "Party of one", [ "funny", "clean" ], [ "food", "because", "trip" ] ],
+  [ "Party of X", [ "group", "funny" ], [ "night", "food", "trip", "birthday" ] ],
+  [ "Staying in", [ "soft", "clean" ], [ "because" ] ],
+  [ "Flower child", [ "soft", "scenery", "creative" ], [ "because", "outfit", "trip" ] ],
+  [ "This season", [ "clean", "confident" ], [ "outfit", "update" ] ],
+  [ "Middle of the ocean", [ "scenery", "mysterious" ], [ "trip" ] ],
+  [ "Mindful of it all", [ "soft", "sentimental" ], [ "because", "update", "trip" ] ],
+  // Group / scenery / creative
+  [ "Made it out the group chat", [ "group", "funny" ], [ "trip", "night" ] ],
+  [ "Better together", [ "group", "sentimental" ], [ "dump", "birthday", "trip", "night" ] ],
+  [ "Core group", [ "group", "sentimental" ], [ "dump", "birthday" ] ],
+  [ "Same crew, new city", [ "group" ], [ "trip", "night" ] ],
+  [ "Full table", [ "group", "sentimental" ], [ "food", "birthday" ] ],
+  [ "Keep the circle small", [ "group", "mysterious" ], [ "dump", "night", "birthday" ] ],
+  [ "Golden hour", [ "scenery", "soft" ], [ "trip", "because", "dump" ] ],
+  [ "Frame by frame", [ "creative" ], [ "dump", "update" ] ],
+  [ "Behind the lens", [ "creative" ], [ "dump", "update", "trip" ] ],
+  [ "Light and shadow", [ "creative", "mysterious" ], [ "dump", "because" ] ],
   // Drake-inspired: song titles from Miles's replays plus original one-liners (no lyrics).
   [ "Bahamas Promises", [ "drake" ], [ "trip", "update" ] ],
   [ "Away From Home", [ "drake" ], [ "trip", "back" ] ],
@@ -548,7 +639,8 @@ const COLOR_STYLE_LINES = [
 const COLORS = {
   black: "Black", white: "White", cream: "Cream", brown: "Brown", red: "Red",
   pink: "Pink", blue: "Blue", green: "Green", yellow: "Yellow", orange: "Orange",
-  purple: "Purple", denim: "Denim"
+  purple: "Purple", denim: "Denim",
+  plaid: "Plaid", stripes: "Stripes", leopard: "Leopard", camo: "Camo", floral: "Floral"
 }
 
 const COLOR_LINES = [
@@ -622,11 +714,14 @@ export default class extends Controller {
       const vibeHit = vibeKey && entry[1].includes(vibeKey)
       const occHit = occKey && entry[2].includes(occKey)
       const anyOcc = entry[2].length === 0
+      const special = entry[1].length === 1 && [ "drake", "group", "scenery", "creative" ].includes(entry[1][0])
+      // Captions made for one special vibe stay out of the other vibes.
+      if (vibeKey && !vibeHit && special) return 0
       if (vibeHit && occHit) return 4
-      if (occHit) return 3
       if (vibeHit && (anyOcc || !occKey)) return 3
       if (vibeHit) return 2
-      if (!vibeKey && !occKey) return 1
+      if (occHit) return vibeKey ? 1.5 : 3
+      if (!vibeKey && !occKey) return special ? 0.5 : 1
       return 0
     }
     const ranked = own
