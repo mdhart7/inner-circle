@@ -1,0 +1,620 @@
+import { Controller } from "@hotwired/stimulus"
+
+// Free caption generator: no AI, no API key, nothing leaves the browser.
+// Captions are built from hand-written lines. {place} and {color} are filled in
+// only when the person provides them.
+
+const VIBES = {
+  soft: {
+    label: "Soft",
+    emoji: [ "🤍", "🌷", "☁️", "✨" ],
+    lines: [
+      "Soft days, slow mornings.",
+      "Gentle on purpose.",
+      "Quiet joy looks good on me.",
+      "Small moments, big feelings.",
+      "Letting things be easy.",
+      "Peace is the whole point.",
+      "Warm light, warm heart.",
+      "Not rushing anything today.",
+      "A little softer, a lot happier.",
+      "Collecting the calm ones.",
+      "Easy like a Sunday.",
+      "Staying kind to myself."
+    ],
+    place: [
+      "Soft days in {place}.",
+      "{place} is feeling gentle.",
+      "Slow mornings, {place} edition."
+    ]
+  },
+  clean: {
+    label: "Clean girl",
+    emoji: [ "🤍", "🧴", "✨", "🫶" ],
+    lines: [
+      "Effortless is the goal.",
+      "Simple, polished, done.",
+      "Less noise, more glow.",
+      "Neutral palette, bright mood.",
+      "Minimal effort, maximum glow.",
+      "Slicked back and set for the day.",
+      "Fresh, clean, unbothered.",
+      "Keeping it simple and keeping it good.",
+      "Quiet luxury, loud confidence.",
+      "Matcha, a good book and my own company.",
+      "Put together, but make it easy.",
+      "Good habits, good skin, good day."
+    ],
+    place: [
+      "Clean and glowing in {place}.",
+      "{place}, but make it effortless.",
+      "Simple plans, {place}."
+    ]
+  },
+  confident: {
+    label: "Confident",
+    emoji: [ "🔥", "😌", "👑", "💯" ],
+    lines: [
+      "Walk in like it's already mine.",
+      "Not here to blend in.",
+      "I know exactly who I am.",
+      "Main character energy, no apologies.",
+      "Bet on me, you'll win.",
+      "Different level, same me.",
+      "Do it with confidence or don't do it.",
+      "They'll catch up eventually.",
+      "Calm, cool and certain.",
+      "Wearing confidence like it's custom.",
+      "I showed up, so the room got better.",
+      "Decided, and that's that."
+    ],
+    place: [
+      "{place} looks better with me in it.",
+      "Took over {place} for the day.",
+      "{place}, I'm here."
+    ]
+  },
+  funny: {
+    label: "Funny",
+    emoji: [ "😂", "💀", "🫠", "🤷" ],
+    lines: [
+      "Photo dump because my camera roll was full of this.",
+      "I'd say I'm photogenic but the evidence is mixed.",
+      "Posting this before I change my mind.",
+      "Do not ask how many takes it was.",
+      "My therapist said to put myself out there, so here I am.",
+      "Looking this good should require a permit.",
+      "Not a model, but I did stand very still.",
+      "Caption pending, vibes confirmed.",
+      "Out of the house and honestly shocked.",
+      "Trust me, the other 40 pictures were worse.",
+      "Dressed up, nowhere to be. Perfect.",
+      "I look like I have my life together. Looks can lie."
+    ],
+    place: [
+      "{place}, you're welcome.",
+      "Went to {place} and all I got was this photo.",
+      "{place} didn't ask for this but here we are."
+    ]
+  },
+  mysterious: {
+    label: "Mysterious",
+    emoji: [ "🖤", "🌙", "👁️", "🕶️" ],
+    lines: [
+      "Some stories aren't told.",
+      "You wouldn't understand, and that's okay.",
+      "Quiet doesn't mean empty.",
+      "More than meets the eye.",
+      "Ask me later.",
+      "Keep guessing.",
+      "Not everything needs an explanation.",
+      "Out of sight, never out of mind.",
+      "Dark mood, bright plans.",
+      "Say less. Know more.",
+      "A little secret goes a long way.",
+      "The details are mine to keep."
+    ],
+    place: [
+      "{place} knows what happened.",
+      "What happens in {place} stays in {place}.",
+      "Somewhere in {place}."
+    ]
+  },
+  sentimental: {
+    label: "Sentimental",
+    emoji: [ "🥹", "🤍", "📷", "🫶" ],
+    lines: [
+      "Grateful for every version of this year.",
+      "Some days you just want to remember exactly like this.",
+      "Good people make good memories.",
+      "Look how far we've come.",
+      "Life is made of moments like this one.",
+      "I'd live this day again.",
+      "Thankful for all of it, even the hard parts.",
+      "Hold on to the people who feel like home.",
+      "Time moves fast, so I took a picture.",
+      "My heart is full.",
+      "This one's for the memory box.",
+      "Everything felt right for a minute."
+    ],
+    place: [
+      "{place} will always feel like this.",
+      "Leaving a piece of my heart in {place}.",
+      "Memories made in {place}."
+    ]
+  },
+  drake: {
+    label: "Drake-style",
+    emoji: [ "🦉", "🌙", "🥂", "💯" ],
+    lines: [
+      "Late nights, clear head, bigger plans.",
+      "Quiet about it, loud on the results.",
+      "Same circle, better year.",
+      "Reflecting between the wins.",
+      "The goal never changed, the budget did.",
+      "Moving different because I decided to.",
+      "Real ones know, the rest can watch.",
+      "Too focused to celebrate loudly.",
+      "Not the same as last year, and not done yet.",
+      "Money's tight, standards aren't.",
+      "Humble in public, hungry in private.",
+      "They counted me out, I kept the receipts.",
+      "Thinking out loud at 2 a.m.",
+      "Said I'd make it, so I'm making it."
+    ],
+    place: [
+      "Late night in {place}, thinking about the next move.",
+      "{place} after midnight hits different.",
+      "{place}, where the plan came together."
+    ]
+  }
+}
+
+const OCCASIONS = {
+  trip: {
+    label: "Trip",
+    lines: [
+      "Out of office, into the moment.",
+      "Passport stamped, mind refreshed.",
+      "Take me anywhere but my inbox.",
+      "Found the view worth the flight.",
+      "Collecting places, not things.",
+      "Wish you were here, or at least tagged.",
+      "Plans changed, memories upgraded."
+    ],
+    place: [
+      "Take me back to {place}.",
+      "{place} in my camera roll for life.",
+      "Out of office in {place}."
+    ]
+  },
+  night: {
+    label: "Night out",
+    lines: [
+      "Night out, no regrets.",
+      "Dressed up, going out, home late.",
+      "Good music, good company, good night.",
+      "The group chat made the plan.",
+      "Lights low, spirits high.",
+      "Out past my bedtime and it was worth it.",
+      "Tonight was the plan."
+    ],
+    place: [
+      "{place} after dark.",
+      "Out in {place} and not going home yet.",
+      "Night out in {place}."
+    ]
+  },
+  because: {
+    label: "Just because",
+    lines: [
+      "No reason, just felt like it.",
+      "Posting because I can.",
+      "Just a regular day with a good angle.",
+      "Randomly happy.",
+      "No occasion needed.",
+      "Being here is enough."
+    ],
+    place: [
+      "Just another day in {place}.",
+      "Nothing special in {place}, and I love it."
+    ]
+  },
+  update: {
+    label: "Life update",
+    lines: [
+      "Quick life update: doing better than ever.",
+      "New chapter, same me, better pages.",
+      "Big things coming, more soon.",
+      "Plot twist: it worked out.",
+      "Starting something new and I'm excited.",
+      "A lot has changed and I'm grateful for it.",
+      "Hi, it's been a minute. Here's where I am."
+    ],
+    place: [
+      "New chapter, new city: {place}.",
+      "Update from {place}: all good."
+    ]
+  },
+  dump: {
+    label: "Photo dump",
+    lines: [
+      "Recent happenings, in no particular order.",
+      "A little bit of everything lately.",
+      "Camera roll cleanout.",
+      "Swipe for the full story.",
+      "Highlights from the last few weeks.",
+      "The unfiltered recap.",
+      "Pictures that didn't make the cut, until now."
+    ],
+    place: [
+      "{place} photo dump, swipe through.",
+      "Everything that happened in {place}."
+    ]
+  },
+  milestone: {
+    label: "Milestone",
+    lines: [
+      "Did it. Still processing.",
+      "Years of work, one big moment.",
+      "Proud of how far I've come.",
+      "A big one for the books.",
+      "Couldn't have done it without my people.",
+      "Another level unlocked.",
+      "Celebrating the work nobody saw."
+    ],
+    place: [
+      "Made it happen in {place}.",
+      "A big day in {place}."
+    ]
+  },
+  birthday: {
+    label: "Birthday",
+    lines: [
+      "Another trip around the sun, and I'm still shining.",
+      "Birthday mode: on.",
+      "New age, same energy, better taste.",
+      "Cake first, questions later.",
+      "Feeling grateful, feeling loved, feeling another year older.",
+      "Birthday me is the best me.",
+      "Level up, loading complete."
+    ],
+    place: [
+      "Celebrating in {place}.",
+      "Birthday in {place}, let's go."
+    ]
+  },
+  food: {
+    label: "Food / drinks",
+    lines: [
+      "Table for one, thank you.",
+      "Good food, better company.",
+      "Reservation made, standards high.",
+      "Eat well, live well."
+    ],
+    place: [
+      "Eating well in {place}.",
+      "{place} on the menu."
+    ]
+  },
+  back: {
+    label: "Been a minute",
+    lines: [
+      "Been a minute, still got it.",
+      "Missed me? Don't answer that.",
+      "Gone quiet, not gone."
+    ],
+    place: [
+      "Back from {place}.",
+      "Resurfacing after {place}."
+    ]
+  },
+  outfit: {
+    label: "Outfit / fit",
+    lines: [
+      "The fit did the talking.",
+      "Dress for the mood you want.",
+      "Fit check, passed.",
+      "Got dressed, got confident.",
+      "When the outfit comes together just right.",
+      "Wearing the vibe today.",
+      "If the fit works, the day works."
+    ],
+    place: [
+      "Today's fit, brought to you by {place}.",
+      "Fit check in {place}."
+    ]
+  }
+}
+
+
+// Miles's own captions. [text, vibes, occasions]. Empty list = fits anything.
+const BANK = [
+  [ "Better him than me", [ "funny", "mysterious" ], [] ],
+  [ "Back by popular demand", [ "confident", "funny" ], [ "back", "dump" ] ],
+  [ "Better and wiser", [ "sentimental", "confident" ], [ "birthday", "update" ] ],
+  [ "Two birds one stone", [ "confident" ], [] ],
+  [ "For the love of all things chrome", [ "confident" ], [ "because" ] ],
+  [ "The road less traveled", [ "mysterious", "sentimental" ], [ "trip", "update" ] ],
+  [ "Sundays best", [ "soft", "clean", "sentimental" ], [ "outfit", "because", "food" ] ],
+  [ "Energy shifter", [ "mysterious", "confident" ], [] ],
+  [ "Part of the game", [ "mysterious", "confident" ], [] ],
+  [ "Boston's finest", [ "confident", "sentimental" ], [ "because", "outfit" ] ],
+  [ "Birth of the cool", [ "confident" ], [ "birthday", "outfit" ] ],
+  [ "Lisan Al Gaib", [ "mysterious" ], [] ],
+  [ "Simple as that", [ "clean", "soft" ], [] ],
+  [ "A beautiful mind", [ "sentimental", "confident" ], [] ],
+  [ "Due at 11:59", [ "funny" ], [ "back", "milestone" ] ],
+  [ "Too late to drop out", [ "funny", "confident" ], [ "milestone" ] ],
+  [ "The question and the answer", [ "mysterious", "confident" ], [] ],
+  [ "Layers upon layers", [ "mysterious", "clean" ], [ "outfit", "dump" ] ],
+  [ "Sun and rain", [ "sentimental", "soft" ], [ "dump", "trip" ] ],
+  [ "Work hard, fit harder", [ "confident", "funny" ], [ "outfit" ] ],
+  [ "Second to none", [ "confident" ], [ "milestone", "outfit" ] ],
+  [ "It's nothing personal", [ "mysterious", "funny" ], [] ],
+  [ "Keep the family close", [ "sentimental" ], [ "dump", "birthday" ] ],
+  [ "Currently", [ "clean", "soft" ], [ "dump", "because" ] ],
+  [ "Live and direct", [ "confident" ], [ "night", "update" ] ],
+  [ "Thank me later", [ "confident", "funny" ], [] ],
+  [ "Thank me now", [ "confident", "funny" ], [ "outfit", "dump" ] ],
+  [ "Nothing was the same", [ "sentimental", "mysterious" ], [ "update", "milestone" ] ],
+  [ "Not worried about fitting in when you're custom made", [ "confident" ], [ "outfit" ] ],
+  [ "No rain, no flowers", [ "sentimental", "soft" ], [ "milestone", "update" ] ],
+  [ "8 more than 92", [ "confident", "funny" ], [] ],
+  [ "Water your flowers", [ "soft", "sentimental", "clean" ], [ "because", "update" ] ],
+  [ "Thought it was luck, then I did it again", [ "confident" ], [ "milestone" ] ],
+  [ "Used to this", [ "confident" ], [ "milestone", "night" ] ],
+  [ "Euro stepping like Ginobili did", [ "funny", "confident" ], [ "outfit", "night" ] ],
+  [ "Not new to this", [ "confident" ], [ "milestone", "night" ] ],
+  [ "Burning bread like I'm making toast", [ "funny" ], [ "food", "because" ] ],
+  [ "Au revoir", [ "funny", "mysterious" ], [ "trip", "night" ] ],
+  [ "Ls come with a V", [ "funny" ], [ "milestone", "update" ] ],
+  [ "Championship celebrations during regular season", [ "confident", "funny" ], [ "milestone", "night", "birthday" ] ],
+  [ "Got a nice ring to it", [ "funny", "confident" ], [ "milestone", "update" ] ],
+  [ "Put a ring on it", [ "funny", "confident" ], [ "milestone", "update" ] ],
+  [ "Top striker like Mbappé", [ "confident", "funny" ], [ "outfit", "milestone" ] ],
+  [ "Once in a lifetime, till I say I want it twice", [ "confident" ], [ "birthday", "milestone" ] ],
+  [ "02", [ "mysterious" ], [] ],
+  [ "Banners ready", [ "confident" ], [ "milestone", "birthday" ] ],
+  [ "My life's a completed checklist", [ "confident" ], [ "milestone", "update" ] ],
+  [ "How can I address you when you don't own property", [ "funny", "confident" ], [] ],
+  [ "No secret", [ "mysterious", "confident" ], [] ],
+  [ "With all due respect, my respect due", [ "confident" ], [] ],
+  [ "Live a little", [ "soft", "sentimental", "funny" ], [ "night", "trip", "dump", "because" ] ],
+  [ "I'd hate me too", [ "funny", "confident" ], [] ],
+  [ "Keep it lowkey", [ "mysterious", "clean" ], [ "night", "because" ] ],
+  [ "WWMD", [ "funny", "confident" ], [] ],
+  [ "Homer hanging on my neck", [ "funny", "mysterious" ], [ "outfit" ] ],
+  [ "Free throws", [ "funny", "confident" ], [] ],
+  [ "To whom it may concern", [ "confident", "mysterious" ], [ "update", "milestone", "back" ] ],
+  [ "I am > I was", [ "sentimental", "confident" ], [ "update", "milestone", "birthday" ] ],
+  [ "Feelings mutual", [ "sentimental", "soft" ], [ "because", "dump" ] ],
+  [ "Flights booked", [ "confident", "funny" ], [ "trip", "update" ] ],
+  [ "Hazy", [ "mysterious", "soft" ], [ "night", "dump" ] ],
+  [ "Phenom", [ "confident" ], [ "milestone", "outfit" ] ],
+  // Fit / dump
+  [ "Is my color", [ "confident" ], [ "outfit" ], "color" ],
+  [ "Just so you know", [ "confident", "mysterious" ], [ "dump", "outfit", "update" ] ],
+  [ "A gentle reminder", [ "soft", "clean" ], [ "dump", "outfit", "because" ] ],
+  [ "Law of attraction", [ "confident", "soft" ], [ "outfit", "update", "dump" ] ],
+  [ "Not an era, it's my life", [ "confident" ], [ "dump", "update", "outfit" ] ],
+  [ "As good as it gets", [ "confident", "sentimental" ], [ "dump", "night", "trip" ] ],
+  [ "Dress code", [ "confident", "clean" ], [ "outfit", "night" ] ],
+  [ "Who better than she", [ "confident" ], [ "outfit", "birthday" ] ],
+  [ "Focus on me", [ "confident" ], [ "outfit", "birthday", "dump" ] ],
+  [ "The main focus", [ "confident" ], [ "outfit", "milestone" ] ],
+  [ "Memory haul", [ "sentimental" ], [ "dump", "trip" ] ],
+  [ "Doing better", [ "sentimental", "confident" ], [ "update", "dump" ] ],
+  [ "Doing well", [ "sentimental", "confident" ], [ "update", "dump" ] ],
+  [ "Out of reach", [ "confident", "mysterious" ], [ "outfit", "night" ] ],
+  [ "Welcome to my world", [ "confident", "mysterious" ], [ "dump", "update" ] ],
+  // Brunch / lunch / drinks
+  [ "Pour decisions", [ "funny" ], [ "food", "night" ] ],
+  [ "Today's menu", [ "funny", "clean" ], [ "food" ] ],
+  [ "Only shade I tolerate is shades of pink and green", [ "funny", "confident" ], [ "outfit" ] ],
+  [ "On Wednesdays", [ "funny", "mysterious" ], [ "outfit", "because" ] ],
+  [ "Pink tape", [ "funny", "mysterious" ], [ "outfit" ] ],
+  [ "Red + white", [ "confident", "clean" ], [ "outfit" ] ],
+  [ "Seeing green", [ "funny", "confident" ], [ "outfit" ] ],
+  // Going out
+  [ "Life is good, can't you tell?", [ "confident", "sentimental" ], [ "night", "trip", "birthday" ] ],
+  // Travel
+  [ "Here > there", [ "funny", "confident" ], [ "trip" ] ],
+  [ "There > here", [ "funny", "confident" ], [ "trip" ] ],
+  [ "Sincerely", [ "mysterious", "sentimental" ], [ "trip", "dump" ] ],
+  [ "Lost files", [ "mysterious", "sentimental" ], [ "trip", "dump" ] ],
+  [ "Going places", [ "confident" ], [ "trip", "update" ] ],
+  [ "Just needed some space", [ "soft", "mysterious" ], [ "trip" ] ],
+  [ "How's the view", [ "confident", "funny" ], [ "trip" ] ],
+  [ "Working remote", [ "funny", "clean" ], [ "trip" ] ],
+  [ "Why I haven't replied", [ "funny" ], [ "trip", "back" ] ],
+  [ "Checked out", [ "funny", "mysterious" ], [ "trip" ] ],
+  // Haven't posted / post and archive
+  [ "Worth the wait", [ "confident" ], [ "back" ] ],
+  [ "What you missed", [ "funny", "confident" ], [ "back", "dump" ] ],
+  [ "Texts go green", [ "funny" ], [ "back", "trip" ] ],
+  [ "Recap", [ "clean" ], [ "back", "dump" ] ],
+  // Birthday
+  [ "+1", [ "confident", "funny" ], [ "birthday" ] ]
+]
+
+// Lines in Miles's style that use a place or a color.
+const PLACE_LINES = [
+  "From {place} with love",
+  "{place} > here",
+  "Here > {place}",
+  "Going places: {place}",
+  "{place}, checked out",
+  "Lost files: {place}"
+]
+
+const COLOR_STYLE_LINES = [
+  "{color} is my color",
+  "Feeling {color}",
+  "Seeing {color}",
+  "{color} era, no notes",
+  "{color} + white"
+]
+
+const COLORS = {
+  black: "Black", white: "White", cream: "Cream", brown: "Brown", red: "Red",
+  pink: "Pink", blue: "Blue", green: "Green", yellow: "Yellow", orange: "Orange",
+  purple: "Purple", denim: "Denim"
+}
+
+const COLOR_LINES = [
+  "All {color} everything.",
+  "{color}, because why not.",
+  "{color} looks good on me.",
+  "Mood: {color}.",
+  "Can't go wrong with {color}.",
+  "{color} on {color}, no notes.",
+  "In my {color} era."
+]
+
+const GENERIC = [
+  "This is the moment.",
+  "Just me being me.",
+  "Good vibes only.",
+  "Caught in the moment.",
+  "Today felt like this."
+]
+
+function shuffle(list) {
+  const copy = list.slice()
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [ copy[i], copy[j] ] = [ copy[j], copy[i] ]
+  }
+  return copy
+}
+
+export default class extends Controller {
+  static targets = [ "vibes", "occasions", "colors", "place", "results", "list" ]
+
+  connect() {
+    this.vibe = null
+    this.occasion = null
+    this.color = null
+    this.renderChips(this.vibesTarget, VIBES, "vibe")
+    this.renderChips(this.occasionsTarget, OCCASIONS, "occasion")
+    const colorEntries = {}
+    Object.keys(COLORS).forEach((key) => { colorEntries[key] = { label: COLORS[key] } })
+    this.renderChips(this.colorsTarget, colorEntries, "color")
+  }
+
+  renderChips(container, entries, field) {
+    container.innerHTML = ""
+    Object.keys(entries).forEach((key) => {
+      const chip = document.createElement("button")
+      chip.type = "button"
+      chip.className = "cap-chip"
+      chip.textContent = entries[key].label
+      chip.addEventListener("click", () => {
+        this[field] = this[field] === key ? null : key
+        container.querySelectorAll(".cap-chip").forEach((el) => el.classList.remove("selected"))
+        if (this[field]) chip.classList.add("selected")
+      })
+      container.appendChild(chip)
+    })
+  }
+
+  generate() {
+    const place = this.placeTarget.value.trim()
+    const color = this.color ? COLORS[this.color] : null
+    const vibeKey = this.vibe
+    const occKey = this.occasion
+    const vibe = vibeKey ? VIBES[vibeKey] : null
+    const occasion = occKey ? OCCASIONS[occKey] : null
+
+    // 1) Miles's own bank, best matches first.
+    const own = shuffle(BANK.filter((entry) => entry[3] !== "color"))
+    const score = (entry) => {
+      const vibeHit = vibeKey && entry[1].includes(vibeKey)
+      const occHit = occKey && entry[2].includes(occKey)
+      const anyOcc = entry[2].length === 0
+      if (vibeHit && occHit) return 4
+      if (occHit) return 3
+      if (vibeHit && (anyOcc || !occKey)) return 3
+      if (vibeHit) return 2
+      if (!vibeKey && !occKey) return 1
+      return 0
+    }
+    const ranked = own
+      .map((entry) => [ score(entry), entry[0] ])
+      .filter((pair) => pair[0] > 0)
+      .sort((a, b) => b[0] - a[0])
+      .map((pair) => pair[1])
+    const ownPicks = ranked.slice(0, 5)
+
+    // 2) Place and color lines in the same style.
+    const extras = []
+    if (place) shuffle(PLACE_LINES).slice(0, 2).forEach((l) => extras.push(l.replaceAll("{place}", place)))
+    if (color) {
+      extras.push(`${color} is my color`)
+      shuffle(COLOR_STYLE_LINES).slice(0, 1).forEach((l) => extras.push(l.replaceAll("{color}", color)))
+    }
+
+    // 3) A few longer fresh lines to round out the list.
+    const fresh = []
+    if (vibe) fresh.push(...vibe.lines)
+    if (occasion) fresh.push(...occasion.lines)
+    if (!vibe && !occasion) fresh.push(...Object.values(VIBES).flatMap((v) => v.lines))
+    if (place) {
+      const pl = []
+      if (vibe) pl.push(...vibe.place)
+      if (occasion) pl.push(...occasion.place)
+      shuffle(pl).slice(0, 1).forEach((l) => fresh.unshift(l.replaceAll("{place}", place)))
+    }
+
+    const target = 8
+    const picked = []
+    const seen = new Set()
+    const add = (line) => {
+      const key = line.toLowerCase()
+      if (!seen.has(key) && picked.length < target) { seen.add(key); picked.push(line) }
+    }
+    extras.forEach(add)
+    ownPicks.forEach(add)
+    shuffle(fresh).slice(0, 2).forEach(add)
+    // Top up if there weren't enough matches.
+    ranked.slice(5).forEach(add)
+    shuffle(fresh).forEach(add)
+
+    this.renderResults(shuffle(picked))
+  }
+
+  renderResults(captions) {
+    this.listTarget.innerHTML = ""
+    captions.forEach((text) => {
+      const button = document.createElement("button")
+      button.type = "button"
+      button.className = "cap-option"
+      const span = document.createElement("span")
+      span.textContent = text
+      const hint = document.createElement("small")
+      hint.textContent = "Tap to copy"
+      button.appendChild(span)
+      button.appendChild(hint)
+      button.addEventListener("click", () => this.copy(text, hint))
+      this.listTarget.appendChild(button)
+    })
+    this.resultsTarget.classList.add("show")
+    this.resultsTarget.scrollIntoView({ behavior: "smooth", block: "start" })
+  }
+
+  async copy(text, hint) {
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch (e) {
+      const area = document.createElement("textarea")
+      area.value = text
+      document.body.appendChild(area)
+      area.select()
+      try { document.execCommand("copy") } catch (err) { /* ignore */ }
+      document.body.removeChild(area)
+    }
+    hint.textContent = "Copied"
+    setTimeout(() => { hint.textContent = "Tap to copy" }, 1500)
+  }
+}

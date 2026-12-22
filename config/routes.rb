@@ -19,6 +19,8 @@ Rails.application.routes.draw do
 
   get "/ready-to-post", to: "ready_to_post#index", as: :ready_to_post
 
+  get "/captions", to: "captions#show", as: :captions
+
   get  "/style", to: "style_profiles#show"
   post "/style", to: "style_profiles#update", as: :style_profile
 
