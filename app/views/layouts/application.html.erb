@@ -20,6 +20,13 @@
     <meta name="csrf-token" content="<%= form_authenticity_token %>">
     
     <%= javascript_importmap_tags %>
+    <style>
+      /* Keep the page fixed on phones: no sideways drag, no rubber-band stretch. */
+      html { overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+      body { overflow-x: hidden; overscroll-behavior: none; touch-action: pan-y; max-width: 100%; }
+      /* Photo carousels still swipe sideways, but they can't drag the page. */
+      .carousel-track, .shared-carousel-track { touch-action: pan-x pan-y; overscroll-behavior-x: none; }
+    </style>
   </head>
 
   <body style="background-color: #000; color: #fff;">
@@ -33,5 +40,36 @@
 
       <%= yield %>
     </main>
+
+    <script>
+      // If a photo carousel ever stops between two photos, ease it onto the nearest one.
+      (function () {
+        document.querySelectorAll(".carousel-track, .shared-carousel-track").forEach(function (track) {
+          var timer = null;
+          var touching = false;
+          function settle() {
+            var slides = track.children;
+            if (!slides.length) return;
+            var trackLeft = track.getBoundingClientRect().left;
+            var best = null;
+            for (var i = 0; i < slides.length; i++) {
+              var delta = slides[i].getBoundingClientRect().left - trackLeft;
+              if (best === null || Math.abs(delta) < Math.abs(best)) best = delta;
+            }
+            if (best !== null && Math.abs(best) > 1) {
+              track.scrollBy({ left: best, behavior: "smooth" });
+            }
+          }
+          function schedule() {
+            clearTimeout(timer);
+            timer = setTimeout(function () { if (!touching) settle(); }, 160);
+          }
+          track.addEventListener("scroll", schedule, { passive: true });
+          track.addEventListener("touchstart", function () { touching = true; clearTimeout(timer); }, { passive: true });
+          track.addEventListener("touchend", function () { touching = false; schedule(); }, { passive: true });
+          track.addEventListener("touchcancel", function () { touching = false; schedule(); }, { passive: true });
+        });
+      })();
+    </script>
   </body>
 </html>
