@@ -656,11 +656,44 @@ const BANK = [
   [ "Coulda, shoulda, woulda", [ "funny", "mysterious" ], [ "back", "update", "night" ] ],
   [ "These days", [ "soft", "clean", "sentimental" ], [ "dump", "update" ] ],
   [ "You had to be there", [ "funny", "group" ], [ "night", "trip", "dump" ] ],
-  [ "Cabin fever", [ "funny", "scenery" ], [ "trip", "because" ] ]
+  [ "Cabin fever", [ "funny", "scenery" ], [ "trip", "because" ] ],
+  [ "Out of office", [ "funny", "clean" ], [ "trip" ] ],
+  [ "Worth the drive", [ "scenery", "soft" ], [ "trip", "food" ] ],
+  [ "Field trip", [ "funny", "group" ], [ "trip", "dump" ] ],
+  [ "What day is it?", [ "funny" ], [ "trip", "dump", "back" ] ],
+  [ "It's us", [ "group", "sentimental" ], [ "dump", "night", "birthday" ] ],
+  [ "Roll call", [ "group", "funny" ], [ "night", "dump", "birthday" ] ],
+  [ "I make it happen", [ "confident" ], [ "milestone", "update" ] ],
+  [ "This and that", [ "funny", "soft" ], [ "dump", "because" ] ],
+  [ "How was your weekend?", [ "funny" ], [ "dump", "back", "because" ] ],
+  [ "Still here", [ "confident", "mysterious" ], [ "back", "update" ] ],
+  [ "National holiday", [ "funny", "confident" ], [ "birthday", "because", "trip" ] ],
+  [ "Don't ask what I wished for", [ "mysterious", "funny" ], [ "birthday" ] ],
+  [ "Big fan of this", [ "soft", "funny" ], [ "because", "food", "dump" ] ],
+  [ "Did I forget to mention?", [ "funny", "mysterious" ], [ "update", "back", "milestone" ] ],
+  [ "Peaches and cream", [ "group", "soft" ], [ "dump", "food", "because" ] ],
+  [ "PB&J", [ "group", "funny" ], [ "dump", "food", "because" ] ],
+  [ "Ham and cheese", [ "group", "funny" ], [ "dump", "food", "because" ] ],
+  [ "Quality over quantity", [ "clean", "confident" ], [ "dump", "outfit", "because" ] ],
+  [ "Miss me?", [ "funny", "confident" ], [ "back" ] ],
+  [ "Long time no see", [ "funny", "soft" ], [ "back" ] ],
+  [ "Back at it", [ "confident", "funny" ], [ "back", "update" ] ],
+  [ "Is this thing on?", [ "funny" ], [ "back" ] ],
+  [ "Time zones over comfort zones", [ "confident", "scenery" ], [ "trip" ] ],
+  [ "On a Tuesday", [ "funny", "clean" ], [ "because", "outfit", "dump" ] ],
+  [ "Book smart", [ "funny", "confident" ], [ "milestone" ] ],
+  [ "Thanks for stopping by", [ "funny", "clean" ], [ "dump", "back", "because" ] ],
+  [ "On the bright side", [ "soft", "sentimental" ], [ "update", "because", "dump" ] ],
+  [ "Sugar-coated", [ "soft", "funny" ], [ "food", "outfit", "dump" ] ],
+  [ "So far so good", [ "soft", "confident" ], [ "update", "dump", "because" ] ],
+  [ "Color theory", [ "creative", "clean" ], [ "outfit", "dump" ] ],
+  [ "Color wheel", [ "creative", "clean" ], [ "outfit", "dump" ] ]
 ]
 
 // Lines in Miles's style that use a place or a color.
 const PLACE_LINES = [
+  "{place} sun, {place} moon, {place} rising",
+  "Out of office: {place}",
   "Scenes from {place}",
   "From {place} with love",
   "{place} > here",
@@ -671,6 +704,7 @@ const PLACE_LINES = [
 ]
 
 const COLOR_STYLE_LINES = [
+  "Something {color}",
   "{color} is my color",
   "Feeling {color}",
   "Seeing {color}",
