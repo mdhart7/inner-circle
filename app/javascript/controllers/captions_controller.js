@@ -650,11 +650,18 @@ const BANK = [
   [ "Better off", [ "sentimental", "soft" ], [ "update", "because" ] ],
   [ "All good", [ "soft", "funny" ], [ "because", "dump", "update" ] ],
   [ "Cherry on top", [ "soft", "funny" ], [ "food", "birthday", "dump" ] ],
-  [ "New page, same pen", [ "confident", "creative" ], [ "update", "milestone", "birthday" ] ]
+  [ "New page, same pen", [ "confident", "creative" ], [ "update", "milestone", "birthday" ] ],
+  [ "Peak", [ "confident", "funny" ], [ "outfit", "dump", "milestone" ] ],
+  [ "See it to believe it", [ "confident", "scenery" ], [ "trip", "outfit", "dump" ] ],
+  [ "Coulda, shoulda, woulda", [ "funny", "mysterious" ], [ "back", "update", "night" ] ],
+  [ "These days", [ "soft", "clean", "sentimental" ], [ "dump", "update" ] ],
+  [ "You had to be there", [ "funny", "group" ], [ "night", "trip", "dump" ] ],
+  [ "Cabin fever", [ "funny", "scenery" ], [ "trip", "because" ] ]
 ]
 
 // Lines in Miles's style that use a place or a color.
 const PLACE_LINES = [
+  "Scenes from {place}",
   "From {place} with love",
   "{place} > here",
   "Here > {place}",
