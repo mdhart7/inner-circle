@@ -793,7 +793,16 @@ const BANK = [
   [ "Came for the food, stayed for the vibe.", [ "soft" ], [ "food" ] ],
   [ "Yes, I ordered dessert.", [ "funny" ], [ "food" ] ],
   [ "Table for one (or too many plates).", [ "confident" ], [ "food" ] ],
-  [ "First round's on me.", [ "group" ], [ "food" ] ]
+  [ "First round's on me.", [ "group" ], [ "food" ] ],
+  [ "Silver Surfer", [ "confident", "funny" ], [ "outfit", "dump" ] ],
+  [ "Genius billionaire playboy philanthropist", [ "funny", "confident" ], [ "outfit", "milestone", "night" ] ],
+  [ "No permit needed to be this fly", [ "confident", "funny" ], [ "outfit", "night" ] ],
+  [ "Nice ring to it", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "2 🪰", [ "funny", "confident" ], [ "outfit", "dump" ] ],
+  [ "Celine dreams", [ "soft", "clean" ], [ "outfit", "because" ] ],
+  [ "Sub zero", [ "confident", "mysterious" ], [ "outfit", "because" ] ],
+  [ "Life's been so __", [ "funny", "soft" ], [ "update", "dump" ] ],
+  [ "Sunday scaries", [ "funny" ], [ "because", "dump" ] ]
 ]
 
 // Lines in Miles's style that use a place or a color.
@@ -818,6 +827,7 @@ const PLACE_LINES = [
 ]
 
 const COLOR_STYLE_LINES = [
+  "The perfect shade of {color}",
   "{color} period",
   "In my {color} era",
   "{color} alert",
