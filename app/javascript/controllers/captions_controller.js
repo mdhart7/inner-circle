@@ -766,7 +766,8 @@ const BANK = [
   [ "Took a detour", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
   [ "Catching up", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
   [ "News at 11", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
-  [ "End of an era", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ]
+  [ "End of an era", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
+  [ "Red eye", [ "funny", "mysterious" ], [ "trip" ] ]
 ]
 
 // Lines in Miles's style that use a place or a color.
