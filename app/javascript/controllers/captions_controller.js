@@ -767,7 +767,33 @@ const BANK = [
   [ "Catching up", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
   [ "News at 11", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
   [ "End of an era", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
-  [ "Red eye", [ "funny", "mysterious" ], [ "trip" ] ]
+  [ "Red eye", [ "funny", "mysterious" ], [ "trip" ] ],
+  // Batch 3 (gap fillers)
+  [ "Turning chaos into something worth framing.", [ "creative" ], [ "because" ] ],
+  [ "In the middle of making something out of nothing.", [ "creative" ], [ "update" ] ],
+  [ "Late nights, rough drafts, and one good idea.", [ "creative" ], [ "update" ] ],
+  [ "Trusting the process before it makes sense.", [ "creative" ], [ "milestone" ] ],
+  [ "Proof that I've been busy.", [ "creative" ], [ "dump" ] ],
+  [ "No filter needed in ___.", [ "scenery" ], [ "trip" ] ],
+  [ "The view was doing all the heavy lifting.", [ "scenery" ], [ "trip" ] ],
+  [ "Stopped everything just to look at this.", [ "scenery" ], [ "because" ] ],
+  [ "Golden hour hits different in ___.", [ "scenery" ], [ "dump" ] ],
+  [ "Wishing I could stay right here.", [ "scenery" ], [ "trip" ] ],
+  [ "Unmatched energy with the best company.", [ "group" ], [ "night" ] ],
+  [ "Core memories with my favorite people.", [ "group" ], [ "dump" ] ],
+  [ "We don't get together often, but when we do...", [ "group" ], [ "back" ] ],
+  [ "Take us back to ___.", [ "group" ], [ "trip" ] ],
+  [ "Always a good time when we're all in one room.", [ "group" ], [ "birthday" ] ],
+  [ "I didn't know how much I needed this day.", [ "sentimental" ], [ "because" ] ],
+  [ "Holding onto this version of life for a little while.", [ "sentimental" ], [ "update" ] ],
+  [ "Grateful for the quiet wins.", [ "sentimental" ], [ "milestone" ] ],
+  [ "A year older, a lot more grateful.", [ "sentimental" ], [ "birthday" ] ],
+  [ "Some places just feel like home.", [ "sentimental" ], [ "trip" ] ],
+  [ "The best meal I've had in ___.", [ "scenery" ], [ "food" ] ],
+  [ "Came for the food, stayed for the vibe.", [ "soft" ], [ "food" ] ],
+  [ "Yes, I ordered dessert.", [ "funny" ], [ "food" ] ],
+  [ "Table for one (or too many plates).", [ "confident" ], [ "food" ] ],
+  [ "First round's on me.", [ "group" ], [ "food" ] ]
 ]
 
 // Lines in Miles's style that use a place or a color.
@@ -941,7 +967,9 @@ export default class extends Controller {
     ranked.slice(5).forEach(add)
     shuffle(fresh).forEach(add)
 
-    this.renderResults(shuffle(picked))
+    // Blanks (___) take the location if one was typed; otherwise they stay as blanks to fill in.
+    const filled = place ? picked.map((line) => line.replaceAll("___", place)) : picked
+    this.renderResults(shuffle(filled))
   }
 
   renderResults(captions) {
