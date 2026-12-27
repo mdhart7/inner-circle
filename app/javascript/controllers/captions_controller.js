@@ -809,8 +809,12 @@ const COLOR_STYLE_LINES = [
 const COLORS = {
   black: "Black", white: "White", cream: "Cream", brown: "Brown", red: "Red",
   pink: "Pink", blue: "Blue", green: "Green", yellow: "Yellow", orange: "Orange",
-  purple: "Purple", denim: "Denim",
-  plaid: "Plaid", stripes: "Stripes", leopard: "Leopard", camo: "Camo", floral: "Floral"
+  purple: "Purple", multicolor: "Multicolor", patterns: "Patterns"
+}
+
+const SPECIAL_COLOR_LINES = {
+  Multicolor: [ "All the colors", "Every color at once", "Color wheel", "Color theory", "Painted every color", "Full spectrum" ],
+  Patterns: [ "Print on print", "Pattern play", "Mixing prints", "Busy on purpose", "Prints charming", "Pattern recognition" ]
 }
 
 const COLOR_LINES = [
@@ -904,7 +908,9 @@ export default class extends Controller {
     // 2) Place and color lines in the same style.
     const extras = []
     if (place) shuffle(PLACE_LINES).slice(0, 2).forEach((l) => extras.push(l.replaceAll("{place}", place)))
-    if (color) {
+    if (color && SPECIAL_COLOR_LINES[color]) {
+      shuffle(SPECIAL_COLOR_LINES[color]).slice(0, 2).forEach((l) => extras.push(l))
+    } else if (color) {
       extras.push(`${color} is my color`)
       shuffle(COLOR_STYLE_LINES).slice(0, 1).forEach((l) => extras.push(l.replaceAll("{color}", color)))
     }
