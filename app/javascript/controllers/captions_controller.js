@@ -144,28 +144,77 @@ const VIBES = {
     ]
   },
   drake: {
-    label: "Drake-style",
+    label: "Drake",
     emoji: [ "🦉", "🌙", "🥂", "💯" ],
     lines: [
-      "Late nights, clear head, bigger plans.",
-      "Quiet about it, loud on the results.",
-      "Same circle, better year.",
       "Reflecting between the wins.",
-      "The goal never changed, the budget did.",
-      "Moving different because I decided to.",
       "Real ones know, the rest can watch.",
       "Too focused to celebrate loudly.",
       "Not the same as last year, and not done yet.",
-      "Money's tight, standards aren't.",
       "Humble in public, hungry in private.",
       "They counted me out, I kept the receipts.",
-      "Thinking out loud at 2 a.m.",
-      "Said I'd make it, so I'm making it."
+      "Thinking out loud at 2 a.m."
     ],
     place: [
       "Late night in {place}, thinking about the next move.",
       "{place} after midnight hits different.",
       "{place}, where the plan came together."
+    ]
+  },
+  scenery: {
+    label: "Scenery",
+    emoji: [ "🌅", "🌿", "🌊", "✨" ],
+    lines: [
+      "Golden hour did the work.",
+      "The view needed no filter.",
+      "Worth the walk.",
+      "Quiet places, loud memories.",
+      "Skies like this don't wait.",
+      "Found the good light.",
+      "Nature's best set design.",
+      "Blue hour, full heart."
+    ],
+    place: [
+      "The view in {place}.",
+      "{place} in good light.",
+      "Found this corner of {place}."
+    ]
+  },
+  creative: {
+    label: "Creative",
+    emoji: [ "🎞️", "📷", "🎨", "✨" ],
+    lines: [
+      "Frame by frame.",
+      "Made this one slowly.",
+      "Shot it the way I saw it.",
+      "Work in progress, always.",
+      "Composition over everything.",
+      "Light, shadow, repeat.",
+      "A scene I couldn't leave alone.",
+      "Notes from the editing room."
+    ],
+    place: [
+      "Shot in {place}.",
+      "Scouting {place}.",
+      "A frame from {place}."
+    ]
+  },
+  group: {
+    label: "Group",
+    emoji: [ "🫶", "👯", "🥂", "📸" ],
+    lines: [
+      "Better together, always.",
+      "Full table, full hearts.",
+      "Same crew, better stories.",
+      "Group project, A+.",
+      "My people, my favorite place.",
+      "Everyone showed up and showed out.",
+      "Core group, core memories.",
+      "The squad is complete."
+    ],
+    place: [
+      "The crew takes {place}.",
+      "Everybody in {place}."
     ]
   }
 }
@@ -194,7 +243,6 @@ const OCCASIONS = {
       "Night out, no regrets.",
       "Dressed up, going out, home late.",
       "Good music, good company, good night.",
-      "The group chat made the plan.",
       "Lights low, spirits high.",
       "Out past my bedtime and it was worth it.",
       "Tonight was the plan."
@@ -225,7 +273,7 @@ const OCCASIONS = {
     lines: [
       "Quick life update: doing better than ever.",
       "New chapter, same me, better pages.",
-      "Big things coming, more soon.",
+      "More soon.",
       "Plot twist: it worked out.",
       "Starting something new and I'm excited.",
       "A lot has changed and I'm grateful for it.",
@@ -313,7 +361,6 @@ const OCCASIONS = {
     label: "Outfit / fit",
     lines: [
       "The fit did the talking.",
-      "Dress for the mood you want.",
       "Fit check, passed.",
       "Got dressed, got confident.",
       "When the outfit comes together just right.",
@@ -336,7 +383,7 @@ const BANK = [
   [ "Two birds one stone", [ "confident" ], [] ],
   [ "For the love of all things chrome", [ "confident" ], [ "because" ] ],
   [ "The road less traveled", [ "mysterious", "sentimental" ], [ "trip", "update" ] ],
-  [ "Sundays best", [ "soft", "clean", "sentimental" ], [ "outfit", "because", "food" ] ],
+  [ "Sundays best", [ "soft", "clean", "sentimental" ], [ "outfit" ] ],
   [ "Energy shifter", [ "mysterious", "confident" ], [] ],
   [ "Part of the game", [ "mysterious", "confident" ], [] ],
   [ "Boston's finest", [ "confident", "sentimental" ], [ "because", "outfit" ] ],
@@ -347,7 +394,7 @@ const BANK = [
   [ "Due at 11:59", [ "funny" ], [ "back", "milestone" ] ],
   [ "Too late to drop out", [ "funny", "confident" ], [ "milestone" ] ],
   [ "The question and the answer", [ "mysterious", "confident" ], [] ],
-  [ "Layers upon layers", [ "mysterious", "clean" ], [ "outfit", "dump" ] ],
+  [ "Layers on layers", [ "mysterious", "clean" ], [ "outfit", "dump" ] ],
   [ "Sun and rain", [ "sentimental", "soft" ], [ "dump", "trip" ] ],
   [ "Work hard, fit harder", [ "confident", "funny" ], [ "outfit" ] ],
   [ "Second to none", [ "confident" ], [ "milestone", "outfit" ] ],
@@ -364,7 +411,7 @@ const BANK = [
   [ "Water your flowers", [ "soft", "sentimental", "clean" ], [ "because", "update" ] ],
   [ "Thought it was luck, then I did it again", [ "confident" ], [ "milestone" ] ],
   [ "Used to this", [ "confident" ], [ "milestone", "night" ] ],
-  [ "Euro stepping like Ginobili did", [ "funny", "confident" ], [ "outfit", "night" ] ],
+  [ "Euro stepping like Ginobili did", [ "funny", "confident" ], [ "trip" ] ],
   [ "Not new to this", [ "confident" ], [ "milestone", "night" ] ],
   [ "Burning bread like I'm making toast", [ "funny" ], [ "food", "because" ] ],
   [ "Au revoir", [ "funny", "mysterious" ], [ "trip", "night" ] ],
@@ -400,7 +447,6 @@ const BANK = [
   [ "Not an era, it's my life", [ "confident" ], [ "dump", "update", "outfit" ] ],
   [ "As good as it gets", [ "confident", "sentimental" ], [ "dump", "night", "trip" ] ],
   [ "Dress code", [ "confident", "clean" ], [ "outfit", "night" ] ],
-  [ "Who better than she", [ "confident" ], [ "outfit", "birthday" ] ],
   [ "Focus on me", [ "confident" ], [ "outfit", "birthday", "dump" ] ],
   [ "The main focus", [ "confident" ], [ "outfit", "milestone" ] ],
   [ "Memory haul", [ "sentimental" ], [ "dump", "trip" ] ],
@@ -436,6 +482,51 @@ const BANK = [
   [ "Recap", [ "clean" ], [ "back", "dump" ] ],
   // Birthday
   [ "+1", [ "confident", "funny" ], [ "birthday" ] ],
+  // Added from Miles's dump list
+  [ "Quiet about it, loud on the results", [ "drake" ], [ "milestone" ] ],
+  [ "Might delete later", [ "funny" ], [ "dump", "because", "night" ] ],
+  [ "Eyes up here", [ "funny", "confident" ], [ "outfit", "dump" ] ],
+  [ "However you want to frame it", [ "confident", "creative" ], [ "dump", "outfit", "update" ] ],
+  [ "My pleasure", [ "confident", "funny" ], [ "outfit", "dump" ] ],
+  [ "Didn't do much", [ "funny", "soft" ], [ "dump", "because" ] ],
+  [ "Nothing much. What's up with you?", [ "funny" ], [ "dump", "because" ] ],
+  [ "Class act", [ "confident", "clean" ], [ "outfit", "night" ] ],
+  [ "Bits of life", [ "soft", "creative", "sentimental" ], [ "dump" ] ],
+  [ "Made you look", [ "funny", "confident" ], [ "outfit", "dump" ] ],
+  [ "Proof of existence", [ "funny", "creative" ], [ "dump", "back" ] ],
+  [ "Too good to gatekeep", [ "confident", "funny" ], [ "dump", "food", "trip" ] ],
+  [ "The usual", [ "clean", "funny" ], [ "because", "food", "dump" ] ],
+  [ "Change of scenery", [ "scenery", "soft" ], [ "trip", "update" ] ],
+  [ "Out and about", [ "soft", "funny" ], [ "because", "dump", "night" ] ],
+  [ "My camera roll", [ "creative", "funny" ], [ "dump" ] ],
+  [ "Photo buffet", [ "funny", "creative" ], [ "dump", "food" ] ],
+  [ "Random but me", [ "funny", "soft" ], [ "dump", "because" ] ],
+  [ "Random but mine", [ "funny", "soft" ], [ "dump", "because" ] ],
+  [ "Exactly where I want to be", [ "sentimental", "confident", "scenery" ], [ "trip", "update", "because" ] ],
+  [ "Different air", [ "scenery", "soft" ], [ "trip" ] ],
+  [ "Just me", [ "clean", "mysterious" ], [ "because", "outfit" ] ],
+  [ "Nothing to explain", [ "mysterious", "confident" ], [ "because", "outfit", "update" ] ],
+  [ "The world is yours", [ "confident", "sentimental" ], [ "trip", "milestone" ] ],
+  [ "Here and there", [ "scenery", "funny" ], [ "trip", "dump" ] ],
+  [ "Don't mind me", [ "funny", "mysterious" ], [ "dump", "because", "outfit" ] ],
+  [ "Party of one", [ "funny", "clean" ], [ "food", "because", "trip" ] ],
+  [ "Party of X", [ "group", "funny" ], [ "night", "food", "trip", "birthday" ] ],
+  [ "Staying in", [ "soft", "clean" ], [ "because" ] ],
+  [ "Flower child", [ "soft", "scenery", "creative" ], [ "because", "outfit", "trip" ] ],
+  [ "This season", [ "clean", "confident" ], [ "outfit", "update" ] ],
+  [ "Middle of the ocean", [ "scenery", "mysterious" ], [ "trip" ] ],
+  [ "Mindful of it all", [ "soft", "sentimental" ], [ "because", "update", "trip" ] ],
+  // Group / scenery / creative
+  [ "Made it out the group chat", [ "group", "funny" ], [ "trip", "night" ] ],
+  [ "Better together", [ "group", "sentimental" ], [ "dump", "birthday", "trip", "night" ] ],
+  [ "Core group", [ "group", "sentimental" ], [ "dump", "birthday" ] ],
+  [ "Same crew, new city", [ "group" ], [ "trip", "night" ] ],
+  [ "Full table", [ "group", "sentimental" ], [ "food", "birthday" ] ],
+  [ "Keep the circle small", [ "group", "mysterious" ], [ "dump", "night", "birthday" ] ],
+  [ "Golden hour", [ "scenery", "soft" ], [ "trip", "because", "dump" ] ],
+  [ "Frame by frame", [ "creative" ], [ "dump", "update" ] ],
+  [ "Behind the lens", [ "creative" ], [ "dump", "update", "trip" ] ],
+  [ "Light and shadow", [ "creative", "mysterious" ], [ "dump", "because" ] ],
   // Drake-inspired: song titles from Miles's replays plus original one-liners (no lyrics).
   [ "Bahamas Promises", [ "drake" ], [ "trip", "update" ] ],
   [ "Away From Home", [ "drake" ], [ "trip", "back" ] ],
@@ -524,11 +615,236 @@ const BANK = [
   [ "They can wait for the recap", [ "drake" ], [ "back", "dump" ] ],
   [ "Built this one slow", [ "drake" ], [ "milestone", "update" ] ],
   [ "Right place, right people, right time", [ "drake" ], [ "night", "trip", "birthday" ] ],
-  [ "Earned the quiet", [ "drake" ], [ "because", "trip", "back" ] ]
+  [ "Earned the quiet", [ "drake" ], [ "because", "trip", "back" ] ],
+  // More from Miles
+  [ "As usual", [ "clean", "funny" ], [ "because", "dump", "food" ] ],
+  [ "Per usual", [ "clean", "funny" ], [ "because", "dump", "food" ] ],
+  [ "Whatever", [ "funny", "mysterious" ], [ "because", "outfit" ] ],
+  [ "Too bad", [ "funny", "confident" ], [ "outfit", "night" ] ],
+  [ "You see it", [ "confident", "mysterious" ], [ "outfit", "dump" ] ],
+  [ "Into it", [ "funny", "soft" ], [ "outfit", "night", "because" ] ],
+  [ "Nothing new", [ "funny", "mysterious" ], [ "dump", "because", "back" ] ],
+  [ "What's new?", [ "funny" ], [ "back", "update", "dump" ] ],
+  [ "Okay, fine", [ "funny" ], [ "because", "outfit", "dump" ] ],
+  [ "You wish", [ "funny", "confident" ], [ "outfit", "night" ] ],
+  [ "Lucky you", [ "funny", "confident" ], [ "outfit", "dump" ] ],
+  [ "Lucky me", [ "sentimental", "funny" ], [ "birthday", "trip", "dump" ] ],
+  [ "I don't run it", [ "funny", "confident" ], [ "night", "because" ] ],
+  [ "Defense wins championships", [ "funny", "confident" ], [ "milestone", "outfit" ] ],
+  [ "We're gonna need a bigger boat", [ "funny" ], [ "trip" ] ],
+  [ "Nah", [ "funny", "mysterious" ], [ "because", "outfit" ] ],
+  [ "Average intelligence", [ "funny" ], [ "because", "dump" ] ],
+  [ "Establish the run", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "Run the damn ball", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "Is this the dagger?", [ "confident", "funny" ], [ "milestone", "night" ] ],
+  [ "An offer I couldn't refuse", [ "confident", "mysterious" ], [ "update", "outfit", "milestone" ] ],
+  [ "Chopped cheddar", [ "funny" ], [ "food", "because" ] ],
+  [ "Strictly business", [ "mysterious", "confident" ], [ "outfit", "update" ] ],
+  [ "Guess the temp", [ "funny", "clean" ], [ "outfit", "trip", "dump" ] ],
+  [ "Limited edition", [ "confident", "funny" ], [ "outfit", "birthday" ] ],
+  [ "Don't take this personal", [ "funny", "mysterious" ], [ "outfit", "dump", "back" ] ],
+  [ "Talk to you later", [ "funny", "mysterious" ], [ "trip", "back" ] ],
+  [ "Views", [ "scenery", "drake" ], [ "trip", "because" ] ],
+  [ "Wise man once said nothing at all", [ "mysterious", "funny" ], [ "because", "outfit" ] ],
+  [ "Don't forget it", [ "confident" ], [ "milestone", "outfit" ] ],
+  [ "Better off", [ "sentimental", "soft" ], [ "update", "because" ] ],
+  [ "All good", [ "soft", "funny" ], [ "because", "dump", "update" ] ],
+  [ "Cherry on top", [ "soft", "funny" ], [ "food", "birthday", "dump" ] ],
+  [ "New page, same pen", [ "confident", "creative" ], [ "update", "milestone", "birthday" ] ],
+  [ "Peak", [ "confident", "funny" ], [ "outfit", "dump", "milestone" ] ],
+  [ "See it to believe it", [ "confident", "scenery" ], [ "trip", "outfit", "dump" ] ],
+  [ "Coulda, shoulda, woulda", [ "funny", "mysterious" ], [ "back", "update", "night" ] ],
+  [ "These days", [ "soft", "clean", "sentimental" ], [ "dump", "update" ] ],
+  [ "You had to be there", [ "funny", "group" ], [ "night", "trip", "dump" ] ],
+  [ "Cabin fever", [ "funny", "scenery" ], [ "trip", "because" ] ],
+  [ "Out of office", [ "funny", "clean" ], [ "trip" ] ],
+  [ "Worth the drive", [ "scenery", "soft" ], [ "trip", "food" ] ],
+  [ "Field trip", [ "funny", "group" ], [ "trip", "dump" ] ],
+  [ "What day is it?", [ "funny" ], [ "trip", "dump", "back" ] ],
+  [ "It's us", [ "group", "sentimental" ], [ "dump", "night", "birthday" ] ],
+  [ "Roll call", [ "group", "funny" ], [ "night", "dump", "birthday" ] ],
+  [ "I make it happen", [ "confident" ], [ "milestone", "update" ] ],
+  [ "This and that", [ "funny", "soft" ], [ "dump", "because" ] ],
+  [ "How was your weekend?", [ "funny" ], [ "dump", "back", "because" ] ],
+  [ "Still here", [ "confident", "mysterious" ], [ "back", "update" ] ],
+  [ "National holiday", [ "funny", "confident" ], [ "birthday", "because", "trip" ] ],
+  [ "Don't ask what I wished for", [ "mysterious", "funny" ], [ "birthday" ] ],
+  [ "Big fan of this", [ "soft", "funny" ], [ "because", "food", "dump" ] ],
+  [ "Did I forget to mention?", [ "funny", "mysterious" ], [ "update", "back", "milestone" ] ],
+  [ "Peaches and cream", [ "group", "soft" ], [ "dump", "food", "because" ] ],
+  [ "PB&J", [ "group", "funny" ], [ "dump", "food", "because" ] ],
+  [ "Ham and cheese", [ "group", "funny" ], [ "dump", "food", "because" ] ],
+  [ "Quality over quantity", [ "clean", "confident" ], [ "dump", "outfit", "because" ] ],
+  [ "Miss me?", [ "funny", "confident" ], [ "back" ] ],
+  [ "Long time no see", [ "funny", "soft" ], [ "back" ] ],
+  [ "Back at it", [ "confident", "funny" ], [ "back", "update" ] ],
+  [ "Is this thing on?", [ "funny" ], [ "back" ] ],
+  [ "Time zones over comfort zones", [ "confident", "scenery" ], [ "trip" ] ],
+  [ "On a Tuesday", [ "funny", "clean" ], [ "because", "outfit", "dump" ] ],
+  [ "Book smart", [ "funny", "confident" ], [ "milestone" ] ],
+  [ "Thanks for stopping by", [ "funny", "clean" ], [ "dump", "back", "because" ] ],
+  [ "On the bright side", [ "soft", "sentimental" ], [ "update", "because", "dump" ] ],
+  [ "Sugar-coated", [ "soft", "funny" ], [ "food", "outfit", "dump" ] ],
+  [ "So far so good", [ "soft", "confident" ], [ "update", "dump", "because" ] ],
+  [ "Color theory", [ "creative", "clean" ], [ "outfit", "dump" ] ],
+  [ "Color wheel", [ "creative", "clean" ], [ "outfit", "dump" ] ],
+  [ "The silver lining", [ "soft", "sentimental" ], [ "update", "because", "dump" ] ],
+  [ "Going on __", [ "confident", "funny" ], [ "birthday" ] ],
+  [ "Globetrotter", [ "confident", "scenery" ], [ "trip" ] ],
+  // Batch 2 (tone-matched)
+  [ "Do not disturb", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "Gone fishing", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "Take the scenic route", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "No reception", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "Left on read (for a week)", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "Ask me later", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "Running on local time", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "Not in Kansas anymore", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "Detour", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "Window seat propaganda", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "Passport says yes", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "Carry-on only", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "No itinerary, just vibes", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "Send postcards", [ "funny", "mysterious", "scenery" ], [ "trip" ] ],
+  [ "Clocked in", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Off the clock", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Unbothered", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Hard launch", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Soft launch", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Say less", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Noted", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Self-explanatory", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "For the record", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Plot twist", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "In good company", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "No notes", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Doing my own stunts", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Handle with care", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Proceed with caution", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Heavy rotation", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "First draft", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Uncut", [ "funny", "clean", "confident" ], [ "outfit", "dump", "because" ] ],
+  [ "Usual suspects", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
+  [ "Partner in crime", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
+  [ "Birds of a feather", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
+  [ "Salt and pepper", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
+  [ "Copy and paste", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
+  [ "Package deal", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
+  [ "Double trouble", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
+  [ "The B-side", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
+  [ "Same wavelength", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
+  [ "Mutuals", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
+  [ "Ride or die", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
+  [ "Brain cell sharing", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
+  [ "Unsupervised", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
+  [ "Light work", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "Right on schedule", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "Next chapter", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "Signed, sealed, delivered", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "Easy money", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "On the board", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "Put it in the rafters", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "Box checked", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "One for the books", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "Playing with house money", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "Kept the receipt", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "Zero leftovers", [ "funny", "soft", "clean" ], [ "food" ] ],
+  [ "Second helping", [ "funny", "soft", "clean" ], [ "food" ] ],
+  [ "Chef's kiss", [ "funny", "soft", "clean" ], [ "food" ] ],
+  [ "Compliments to the chef", [ "funny", "soft", "clean" ], [ "food" ] ],
+  [ "Extra credit", [ "funny", "soft", "clean" ], [ "food" ] ],
+  [ "Clean plate club", [ "funny", "soft", "clean" ], [ "food" ] ],
+  [ "First bite", [ "funny", "soft", "clean" ], [ "food" ] ],
+  [ "Comfort food", [ "funny", "soft", "clean" ], [ "food" ] ],
+  [ "Table for one", [ "funny", "soft", "clean" ], [ "food" ] ],
+  [ "Table for two", [ "funny", "soft", "clean" ], [ "food" ] ],
+  [ "Still kicking", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
+  [ "Back on the grid", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
+  [ "Alive and well", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
+  [ "Proof of life", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
+  [ "What'd I miss?", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
+  [ "Took a detour", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
+  [ "Catching up", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
+  [ "News at 11", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
+  [ "End of an era", [ "funny", "confident", "mysterious" ], [ "back", "update" ] ],
+  [ "Red eye", [ "funny", "mysterious" ], [ "trip" ] ],
+  // Batch 3 (gap fillers)
+  [ "Turning chaos into something worth framing.", [ "creative" ], [ "because" ] ],
+  [ "In the middle of making something out of nothing.", [ "creative" ], [ "update" ] ],
+  [ "Late nights, rough drafts, and one good idea.", [ "creative" ], [ "update" ] ],
+  [ "Trusting the process before it makes sense.", [ "creative" ], [ "milestone" ] ],
+  [ "Proof that I've been busy.", [ "creative" ], [ "dump" ] ],
+  [ "No filter needed in ___.", [ "scenery" ], [ "trip" ] ],
+  [ "The view was doing all the heavy lifting.", [ "scenery" ], [ "trip" ] ],
+  [ "Stopped everything just to look at this.", [ "scenery" ], [ "because" ] ],
+  [ "Golden hour hits different in ___.", [ "scenery" ], [ "dump" ] ],
+  [ "Wishing I could stay right here.", [ "scenery" ], [ "trip" ] ],
+  [ "Unmatched energy with the best company.", [ "group" ], [ "night" ] ],
+  [ "Core memories with my favorite people.", [ "group" ], [ "dump" ] ],
+  [ "We don't get together often, but when we do...", [ "group" ], [ "back" ] ],
+  [ "Take us back to ___.", [ "group" ], [ "trip" ] ],
+  [ "Always a good time when we're all in one room.", [ "group" ], [ "birthday" ] ],
+  [ "I didn't know how much I needed this day.", [ "sentimental" ], [ "because" ] ],
+  [ "Holding onto this version of life for a little while.", [ "sentimental" ], [ "update" ] ],
+  [ "Grateful for the quiet wins.", [ "sentimental" ], [ "milestone" ] ],
+  [ "A year older, a lot more grateful.", [ "sentimental" ], [ "birthday" ] ],
+  [ "Some places just feel like home.", [ "sentimental" ], [ "trip" ] ],
+  [ "The best meal I've had in ___.", [ "scenery" ], [ "food" ] ],
+  [ "Came for the food, stayed for the vibe.", [ "soft" ], [ "food" ] ],
+  [ "Yes, I ordered dessert.", [ "funny" ], [ "food" ] ],
+  [ "Table for one (or too many plates).", [ "confident" ], [ "food" ] ],
+  [ "First round's on me.", [ "group" ], [ "food" ] ],
+  [ "Silver Surfer", [ "confident", "funny" ], [ "outfit", "dump" ] ],
+  [ "Genius billionaire playboy philanthropist", [ "funny", "confident" ], [ "outfit", "milestone", "night" ] ],
+  [ "No permit needed to be this fly", [ "confident", "funny" ], [ "outfit", "night" ] ],
+  [ "Nice ring to it", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "2 🪰", [ "funny", "confident" ], [ "outfit", "dump" ] ],
+  [ "Celine dreams", [ "soft", "clean" ], [ "outfit", "because" ] ],
+  [ "Sub zero", [ "confident", "mysterious" ], [ "outfit", "because" ] ],
+  [ "Life's been so __", [ "funny", "soft" ], [ "update", "dump" ] ],
+  [ "Sunday scaries", [ "funny" ], [ "because", "dump" ] ],
+  // Caption archive batch
+  [ "First team all-defense", [ "confident", "funny" ], [ "milestone", "outfit" ] ],
+  [ "New profile pic just dropped!", [ "funny", "confident" ], [ "dump", "update", "outfit" ] ],
+  [ "Cheers", [ "funny", "group", "soft" ], [ "night", "food", "birthday" ] ],
+  [ "Playing dress up", [ "funny", "soft" ], [ "outfit" ] ],
+  [ "Sent from iPhone", [ "funny", "clean" ], [ "dump", "because" ] ],
+  [ "Christmas in July", [ "funny", "scenery" ], [ "dump", "trip", "back" ] ],
+  [ "🪰🪰", [ "clean", "funny" ], [ "outfit", "dump" ] ],
+  [ "🪩🍸", [ "confident", "funny" ], [ "night" ] ],
+  [ "🕯️🍷", [ "mysterious", "soft", "clean" ], [ "night", "food" ] ],
+  [ "👯‍♂️", [ "group" ], [ "dump", "night", "birthday" ] ],
+  [ "🎞️🖤", [ "creative", "mysterious" ], [ "dump" ] ],
+  [ "📸✨", [ "clean", "creative" ], [ "dump" ] ],
+  [ "🎨🧠", [ "creative" ], [ "dump", "update" ] ],
+  [ "📝💡", [ "creative" ], [ "dump", "update" ] ],
+  [ "🎬🍿", [ "creative", "confident" ], [ "dump", "because" ] ],
+  [ "🍝🍷", [ "soft", "group" ], [ "food", "night", "trip" ] ],
+  [ "☕🥐", [ "soft", "clean" ], [ "food", "because" ] ],
+  [ "🍸🫒", [ "confident", "mysterious" ], [ "food", "night" ] ],
+  [ "🫧🤍", [ "soft", "clean" ], [ "update", "because", "dump" ] ],
+  [ "OOTD", [ "clean", "funny" ], [ "outfit" ] ],
+  [ "Picasso", [ "creative", "confident" ], [ "outfit", "dump" ] ],
+  [ "Cakes and candles", [ "soft", "sentimental", "group" ], [ "birthday" ] ],
+  [ "⭐⭐⭐⭐⭐", [ "confident", "funny" ], [ "food", "trip", "dump", "milestone" ] ],
+  [ "🍷🍷", [ "soft", "group" ], [ "food", "night" ] ],
+  [ "🧊🧊", [ "confident", "mysterious" ], [ "outfit", "night" ] ],
+  [ "Scenes", [ "creative", "scenery" ], [ "dump", "trip" ] ]
 ]
 
 // Lines in Miles's style that use a place or a color.
 const PLACE_LINES = [
+  "Postcard from {place}",
+  "Currently in {place}",
+  "{place} owes me nothing",
+  "Mentally still in {place}",
+  "Somewhere in {place}",
+  "{place} state of mind",
+  "Lost in {place}",
+  "Until next time, {place}",
+  "{place} sun, {place} moon, {place} rising",
+  "Out of office: {place}",
+  "Scenes from {place}",
   "From {place} with love",
   "{place} > here",
   "Here > {place}",
@@ -538,6 +854,14 @@ const PLACE_LINES = [
 ]
 
 const COLOR_STYLE_LINES = [
+  "The perfect shade of {color}",
+  "{color} period",
+  "In my {color} era",
+  "{color} alert",
+  "All {color} everything",
+  "A touch of {color}",
+  "Painted {color}",
+  "Something {color}",
   "{color} is my color",
   "Feeling {color}",
   "Seeing {color}",
@@ -548,7 +872,12 @@ const COLOR_STYLE_LINES = [
 const COLORS = {
   black: "Black", white: "White", cream: "Cream", brown: "Brown", red: "Red",
   pink: "Pink", blue: "Blue", green: "Green", yellow: "Yellow", orange: "Orange",
-  purple: "Purple", denim: "Denim"
+  purple: "Purple", multicolor: "Multicolor", patterns: "Patterns"
+}
+
+const SPECIAL_COLOR_LINES = {
+  Multicolor: [ "All the colors", "Every color at once", "Color wheel", "Color theory", "Painted every color", "Full spectrum" ],
+  Patterns: [ "Print on print", "Pattern play", "Mixing prints", "Busy on purpose", "Prints charming", "Pattern recognition" ]
 }
 
 const COLOR_LINES = [
@@ -622,11 +951,14 @@ export default class extends Controller {
       const vibeHit = vibeKey && entry[1].includes(vibeKey)
       const occHit = occKey && entry[2].includes(occKey)
       const anyOcc = entry[2].length === 0
+      const special = entry[1].length === 1 && [ "drake", "group", "scenery", "creative" ].includes(entry[1][0])
+      // Captions made for one special vibe stay out of the other vibes.
+      if (vibeKey && !vibeHit && special) return 0
       if (vibeHit && occHit) return 4
-      if (occHit) return 3
       if (vibeHit && (anyOcc || !occKey)) return 3
       if (vibeHit) return 2
-      if (!vibeKey && !occKey) return 1
+      if (occHit) return vibeKey ? 1.5 : 3
+      if (!vibeKey && !occKey) return special ? 0.5 : 1
       return 0
     }
     const ranked = own
@@ -639,7 +971,9 @@ export default class extends Controller {
     // 2) Place and color lines in the same style.
     const extras = []
     if (place) shuffle(PLACE_LINES).slice(0, 2).forEach((l) => extras.push(l.replaceAll("{place}", place)))
-    if (color) {
+    if (color && SPECIAL_COLOR_LINES[color]) {
+      shuffle(SPECIAL_COLOR_LINES[color]).slice(0, 2).forEach((l) => extras.push(l))
+    } else if (color) {
       extras.push(`${color} is my color`)
       shuffle(COLOR_STYLE_LINES).slice(0, 1).forEach((l) => extras.push(l.replaceAll("{color}", color)))
     }
@@ -670,7 +1004,9 @@ export default class extends Controller {
     ranked.slice(5).forEach(add)
     shuffle(fresh).forEach(add)
 
-    this.renderResults(shuffle(picked))
+    // Blanks (___) take the location if one was typed; otherwise they stay as blanks to fill in.
+    const filled = place ? picked.map((line) => line.replaceAll("___", place)) : picked
+    this.renderResults(shuffle(filled))
   }
 
   renderResults(captions) {
