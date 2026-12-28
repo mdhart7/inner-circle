@@ -9,6 +9,6 @@ class CirclesController < ApplicationController
     @my_polls = current_user.polls
                             .includes(posts: :votes)
                             .order(created_at: :desc)
-                            .limit(12)
+                            .limit(30)
   end
 end
