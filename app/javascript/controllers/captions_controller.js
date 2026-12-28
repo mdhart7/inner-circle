@@ -802,7 +802,34 @@ const BANK = [
   [ "Celine dreams", [ "soft", "clean" ], [ "outfit", "because" ] ],
   [ "Sub zero", [ "confident", "mysterious" ], [ "outfit", "because" ] ],
   [ "Life's been so __", [ "funny", "soft" ], [ "update", "dump" ] ],
-  [ "Sunday scaries", [ "funny" ], [ "because", "dump" ] ]
+  [ "Sunday scaries", [ "funny" ], [ "because", "dump" ] ],
+  // Caption archive batch
+  [ "First team all-defense", [ "confident", "funny" ], [ "milestone", "outfit" ] ],
+  [ "New profile pic just dropped!", [ "funny", "confident" ], [ "dump", "update", "outfit" ] ],
+  [ "Cheers", [ "funny", "group", "soft" ], [ "night", "food", "birthday" ] ],
+  [ "Playing dress up", [ "funny", "soft" ], [ "outfit" ] ],
+  [ "Sent from iPhone", [ "funny", "clean" ], [ "dump", "because" ] ],
+  [ "Christmas in July", [ "funny", "scenery" ], [ "dump", "trip", "back" ] ],
+  [ "🪰🪰", [ "clean", "funny" ], [ "outfit", "dump" ] ],
+  [ "🪩🍸", [ "confident", "funny" ], [ "night" ] ],
+  [ "🕯️🍷", [ "mysterious", "soft", "clean" ], [ "night", "food" ] ],
+  [ "👯‍♂️", [ "group" ], [ "dump", "night", "birthday" ] ],
+  [ "🎞️🖤", [ "creative", "mysterious" ], [ "dump" ] ],
+  [ "📸✨", [ "clean", "creative" ], [ "dump" ] ],
+  [ "🎨🧠", [ "creative" ], [ "dump", "update" ] ],
+  [ "📝💡", [ "creative" ], [ "dump", "update" ] ],
+  [ "🎬🍿", [ "creative", "confident" ], [ "dump", "because" ] ],
+  [ "🍝🍷", [ "soft", "group" ], [ "food", "night", "trip" ] ],
+  [ "☕🥐", [ "soft", "clean" ], [ "food", "because" ] ],
+  [ "🍸🫒", [ "confident", "mysterious" ], [ "food", "night" ] ],
+  [ "🫧🤍", [ "soft", "clean" ], [ "update", "because", "dump" ] ],
+  [ "OOTD", [ "clean", "funny" ], [ "outfit" ] ],
+  [ "Picasso", [ "creative", "confident" ], [ "outfit", "dump" ] ],
+  [ "Cakes and candles", [ "soft", "sentimental", "group" ], [ "birthday" ] ],
+  [ "⭐⭐⭐⭐⭐", [ "confident", "funny" ], [ "food", "trip", "dump", "milestone" ] ],
+  [ "🍷🍷", [ "soft", "group" ], [ "food", "night" ] ],
+  [ "🧊🧊", [ "confident", "mysterious" ], [ "outfit", "night" ] ],
+  [ "Scenes", [ "creative", "scenery" ], [ "dump", "trip" ] ]
 ]
 
 // Lines in Miles's style that use a place or a color.
