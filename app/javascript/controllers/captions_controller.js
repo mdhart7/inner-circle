@@ -937,74 +937,79 @@ export default class extends Controller {
     })
   }
 
+  // Builds the pool of captions for the current picks. Only captions that match
+  // every pick are used; the longer generic lines go last, and the vibe-only
+  // fallback comes after that, so nothing from an unrelated section shows up early.
+  buildDeck(vibeKey, occKey) {
+    const special = (entry) => entry[1].length === 1 && [ "drake", "group", "scenery", "creative" ].includes(entry[1][0])
+    const fitsVibe = (entry) => vibeKey ? entry[1].includes(vibeKey) : !special(entry)
+    const fitsOcc = (entry) => !occKey || entry[2].length === 0 || entry[2].includes(occKey)
+
+    const matches = BANK.filter((entry) => entry[3] !== "color" && fitsVibe(entry) && fitsOcc(entry))
+    // Captions written for this exact occasion come first; "any occasion" ones fill in after.
+    const tagged = occKey ? matches.filter((entry) => entry[2].includes(occKey)).map((entry) => entry[0]) : []
+    const anyOcc = matches.filter((entry) => !occKey || !entry[2].includes(occKey)).map((entry) => entry[0])
+
+    const generic = []
+    const vibe = vibeKey ? VIBES[vibeKey] : null
+    const occasion = occKey ? OCCASIONS[occKey] : null
+    if (vibe) generic.push(...vibe.lines)
+    if (occasion) generic.push(...occasion.lines)
+    if (!vibe && !occasion) generic.push(...Object.values(VIBES).flatMap((v) => v.lines))
+
+    // Last resort when a combo is very small: same vibe, any occasion.
+    const loose = vibeKey && occKey
+      ? BANK.filter((entry) => entry[3] !== "color" && entry[1].includes(vibeKey) && !fitsOcc(entry)).map((entry) => entry[0])
+      : []
+
+    const seen = new Set()
+    const unique = (list) => shuffle(list).filter((line) => {
+      const key = line.toLowerCase()
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+    return [ ...unique(tagged), ...unique(anyOcc), ...unique(generic), ...unique(loose) ]
+  }
+
   generate() {
     const place = this.placeTarget.value.trim()
     const color = this.color ? COLORS[this.color] : null
     const vibeKey = this.vibe
     const occKey = this.occasion
-    const vibe = vibeKey ? VIBES[vibeKey] : null
-    const occasion = occKey ? OCCASIONS[occKey] : null
 
-    // 1) Miles's own bank, best matches first.
-    const own = shuffle(BANK.filter((entry) => entry[3] !== "color"))
-    const score = (entry) => {
-      const vibeHit = vibeKey && entry[1].includes(vibeKey)
-      const occHit = occKey && entry[2].includes(occKey)
-      const anyOcc = entry[2].length === 0
-      const special = entry[1].length === 1 && [ "drake", "group", "scenery", "creative" ].includes(entry[1][0])
-      // Captions made for one special vibe stay out of the other vibes.
-      if (vibeKey && !vibeHit && special) return 0
-      if (vibeHit && occHit) return 4
-      if (vibeHit && (anyOcc || !occKey)) return 3
-      if (vibeHit) return 2
-      if (occHit) return vibeKey ? 1.5 : 3
-      if (!vibeKey && !occKey) return special ? 0.5 : 1
-      return 0
-    }
-    const ranked = own
-      .map((entry) => [ score(entry), entry[0] ])
-      .filter((pair) => pair[0] > 0)
-      .sort((a, b) => b[0] - a[0])
-      .map((pair) => pair[1])
-    const ownPicks = ranked.slice(0, 5)
-
-    // 2) Place and color lines in the same style.
-    const extras = []
-    if (place) shuffle(PLACE_LINES).slice(0, 2).forEach((l) => extras.push(l.replaceAll("{place}", place)))
-    if (color && SPECIAL_COLOR_LINES[color]) {
-      shuffle(SPECIAL_COLOR_LINES[color]).slice(0, 2).forEach((l) => extras.push(l))
-    } else if (color) {
-      extras.push(`${color} is my color`)
-      shuffle(COLOR_STYLE_LINES).slice(0, 1).forEach((l) => extras.push(l.replaceAll("{color}", color)))
+    // New picks start a fresh deck; pressing again deals the next 5 from the same deck.
+    const deckKey = [ vibeKey, occKey ].join("|")
+    if (this.deckKey !== deckKey || !this.deck || this.deck.length === 0) {
+      this.deckKey = deckKey
+      this.deck = this.buildDeck(vibeKey, occKey)
     }
 
-    // 3) A few longer fresh lines to round out the list.
-    const fresh = []
-    if (vibe) fresh.push(...vibe.lines)
-    if (occasion) fresh.push(...occasion.lines)
-    if (!vibe && !occasion) fresh.push(...Object.values(VIBES).flatMap((v) => v.lines))
-    if (place) {
-      const pl = []
-      if (vibe) pl.push(...vibe.place)
-      if (occasion) pl.push(...occasion.place)
-      shuffle(pl).slice(0, 1).forEach((l) => fresh.unshift(l.replaceAll("{place}", place)))
-    }
-
-    const target = 8
+    const target = 5
     const picked = []
     const seen = new Set()
     const add = (line) => {
       const key = line.toLowerCase()
       if (!seen.has(key) && picked.length < target) { seen.add(key); picked.push(line) }
     }
-    extras.forEach(add)
-    ownPicks.forEach(add)
-    shuffle(fresh).slice(0, 2).forEach(add)
-    // Top up if there weren't enough matches.
-    ranked.slice(5).forEach(add)
-    shuffle(fresh).forEach(add)
 
-    // Blanks (___) take the location if one was typed; otherwise they stay as blanks to fill in.
+    // One location line and one color line when those are filled in.
+    if (place) add(shuffle(PLACE_LINES)[0].replaceAll("{place}", place))
+    if (color && SPECIAL_COLOR_LINES[color]) {
+      add(shuffle(SPECIAL_COLOR_LINES[color])[0])
+    } else if (color) {
+      const options = [ `${color} is my color`, ...COLOR_STYLE_LINES.map((l) => l.replaceAll("{color}", color)) ]
+      add(shuffle(options)[0])
+    }
+
+    while (picked.length < target && this.deck.length > 0) add(this.deck.shift())
+    // Deck ran out mid-roll: rebuild once so the roll still has 5.
+    if (picked.length < target) {
+      this.deck = this.buildDeck(vibeKey, occKey)
+      while (picked.length < target && this.deck.length > 0) add(this.deck.shift())
+    }
+
+    // Blanks (___) take the location if one was typed; otherwise they stay for you to fill in.
     const filled = place ? picked.map((line) => line.replaceAll("___", place)) : picked
     this.renderResults(shuffle(filled))
   }
