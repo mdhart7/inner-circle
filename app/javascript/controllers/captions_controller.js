@@ -11,15 +11,9 @@ const VIBES = {
     lines: [
       "Soft days, slow mornings.",
       "Gentle on purpose.",
-      "Quiet joy looks good on me.",
-      "Small moments, big feelings.",
-      "Letting things be easy.",
-      "Peace is the whole point.",
-      "Warm light, warm heart.",
-      "Not rushing anything today.",
-      "A little softer, a lot happier.",
-      "Collecting the calm ones.",
-      "Easy like a Sunday.",
+      "Be easy.",
+      "Not rushing anything.",
+      "Easy like Sunday morning.",
       "Staying kind to myself."
     ],
     place: [
@@ -32,18 +26,12 @@ const VIBES = {
     label: "Clean girl",
     emoji: [ "🤍", "🧴", "✨", "🫶" ],
     lines: [
-      "Effortless is the goal.",
+      "Effortless.",
       "Simple, polished, done.",
-      "Less noise, more glow.",
-      "Neutral palette, bright mood.",
-      "Minimal effort, maximum glow.",
-      "Slicked back and set for the day.",
+      "Neutral palette.",
+      "Minimal, maximum.",
       "Fresh, clean, unbothered.",
-      "Keeping it simple and keeping it good.",
-      "Quiet luxury, loud confidence.",
-      "Matcha, a good book and my own company.",
-      "Put together, but make it easy.",
-      "Good habits, good skin, good day."
+      "Keeping it simple."
     ],
     place: [
       "Clean and glowing in {place}.",
@@ -55,16 +43,12 @@ const VIBES = {
     label: "Confident",
     emoji: [ "🔥", "😌", "👑", "💯" ],
     lines: [
-      "Walk in like it's already mine.",
       "Not here to blend in.",
+      "You wouldn't understand, and that's okay.",
       "I know exactly who I am.",
-      "Main character energy, no apologies.",
       "Bet on me, you'll win.",
-      "Different level, same me.",
-      "Do it with confidence or don't do it.",
-      "They'll catch up eventually.",
-      "Calm, cool and certain.",
-      "Wearing confidence like it's custom.",
+      "They'll catch up.",
+      "Calm, cool, collected.",
       "I showed up, so the room got better.",
       "Decided, and that's that."
     ],
@@ -78,18 +62,13 @@ const VIBES = {
     label: "Funny",
     emoji: [ "😂", "💀", "🫠", "🤷" ],
     lines: [
-      "Photo dump because my camera roll was full of this.",
-      "I'd say I'm photogenic but the evidence is mixed.",
+      "Camera roll was full of this.",
       "Posting this before I change my mind.",
-      "Do not ask how many takes it was.",
-      "My therapist said to put myself out there, so here I am.",
-      "Looking this good should require a permit.",
-      "Not a model, but I did stand very still.",
-      "Caption pending, vibes confirmed.",
+      "My therapist said to put myself out there",
+      "Caption pending.",
       "Out of the house and honestly shocked.",
       "Trust me, the other 40 pictures were worse.",
-      "Dressed up, nowhere to be. Perfect.",
-      "I look like I have my life together. Looks can lie."
+      "Dressed up, nowhere to be. Perfect."
     ],
     place: [
       "{place}, you're welcome.",
@@ -101,17 +80,11 @@ const VIBES = {
     label: "Mysterious",
     emoji: [ "🖤", "🌙", "👁️", "🕶️" ],
     lines: [
-      "Some stories aren't told.",
-      "You wouldn't understand, and that's okay.",
-      "Quiet doesn't mean empty.",
-      "More than meets the eye.",
       "Ask me later.",
       "Keep guessing.",
       "Not everything needs an explanation.",
       "Out of sight, never out of mind.",
-      "Dark mood, bright plans.",
       "Say less. Know more.",
-      "A little secret goes a long way.",
       "The details are mine to keep."
     ],
     place: [
@@ -124,17 +97,11 @@ const VIBES = {
     label: "Sentimental",
     emoji: [ "🥹", "🤍", "📷", "🫶" ],
     lines: [
-      "Grateful for every version of this year.",
-      "Some days you just want to remember exactly like this.",
-      "Good people make good memories.",
-      "Look how far we've come.",
-      "Life is made of moments like this one.",
+      "Good memories.",
       "I'd live this day again.",
       "Thankful for all of it, even the hard parts.",
-      "Hold on to the people who feel like home.",
       "Time moves fast, so I took a picture.",
       "My heart is full.",
-      "This one's for the memory box.",
       "Everything felt right for a minute."
     ],
     place: [
@@ -148,11 +115,6 @@ const VIBES = {
     emoji: [ "🦉", "🌙", "🥂", "💯" ],
     lines: [
       "Reflecting between the wins.",
-      "Real ones know, the rest can watch.",
-      "Too focused to celebrate loudly.",
-      "Not the same as last year, and not done yet.",
-      "Humble in public, hungry in private.",
-      "They counted me out, I kept the receipts.",
       "Thinking out loud at 2 a.m."
     ],
     place: [
@@ -165,14 +127,10 @@ const VIBES = {
     label: "Scenery",
     emoji: [ "🌅", "🌿", "🌊", "✨" ],
     lines: [
-      "Golden hour did the work.",
-      "The view needed no filter.",
       "Worth the walk.",
       "Quiet places, loud memories.",
       "Skies like this don't wait.",
-      "Found the good light.",
-      "Nature's best set design.",
-      "Blue hour, full heart."
+      "Found the good light."
     ],
     place: [
       "The view in {place}.",
@@ -185,11 +143,9 @@ const VIBES = {
     emoji: [ "🎞️", "📷", "🎨", "✨" ],
     lines: [
       "Frame by frame.",
-      "Made this one slowly.",
       "Shot it the way I saw it.",
       "Work in progress, always.",
       "Composition over everything.",
-      "Light, shadow, repeat.",
       "A scene I couldn't leave alone.",
       "Notes from the editing room."
     ],
@@ -204,10 +160,7 @@ const VIBES = {
     emoji: [ "🫶", "👯", "🥂", "📸" ],
     lines: [
       "Better together, always.",
-      "Full table, full hearts.",
-      "Same crew, better stories.",
-      "Group project, A+.",
-      "My people, my favorite place.",
+      "Group project",
       "Everyone showed up and showed out.",
       "Core group, core memories.",
       "The squad is complete."
@@ -228,8 +181,7 @@ const OCCASIONS = {
       "Take me anywhere but my inbox.",
       "Found the view worth the flight.",
       "Collecting places, not things.",
-      "Wish you were here, or at least tagged.",
-      "Plans changed, memories upgraded."
+      "Wish you were here."
     ],
     place: [
       "Take me back to {place}.",
@@ -240,12 +192,6 @@ const OCCASIONS = {
   night: {
     label: "Night out",
     lines: [
-      "Night out, no regrets.",
-      "Dressed up, going out, home late.",
-      "Good music, good company, good night.",
-      "Lights low, spirits high.",
-      "Out past my bedtime and it was worth it.",
-      "Tonight was the plan."
     ],
     place: [
       "{place} after dark.",
@@ -256,12 +202,10 @@ const OCCASIONS = {
   because: {
     label: "Just because",
     lines: [
-      "No reason, just felt like it.",
+      "No reason.",
       "Posting because I can.",
-      "Just a regular day with a good angle.",
       "Randomly happy.",
-      "No occasion needed.",
-      "Being here is enough."
+      "No occasion."
     ],
     place: [
       "Just another day in {place}.",
@@ -271,12 +215,7 @@ const OCCASIONS = {
   update: {
     label: "Life update",
     lines: [
-      "Quick life update: doing better than ever.",
-      "New chapter, same me, better pages.",
       "More soon.",
-      "Plot twist: it worked out.",
-      "Starting something new and I'm excited.",
-      "A lot has changed and I'm grateful for it.",
       "Hi, it's been a minute. Here's where I am."
     ],
     place: [
@@ -287,13 +226,11 @@ const OCCASIONS = {
   dump: {
     label: "Photo dump",
     lines: [
-      "Recent happenings, in no particular order.",
       "A little bit of everything lately.",
       "Camera roll cleanout.",
       "Swipe for the full story.",
-      "Highlights from the last few weeks.",
       "The unfiltered recap.",
-      "Pictures that didn't make the cut, until now."
+      "What didn't make the cut."
     ],
     place: [
       "{place} photo dump, swipe through.",
@@ -303,13 +240,7 @@ const OCCASIONS = {
   milestone: {
     label: "Milestone",
     lines: [
-      "Did it. Still processing.",
-      "Years of work, one big moment.",
-      "Proud of how far I've come.",
-      "A big one for the books.",
-      "Couldn't have done it without my people.",
-      "Another level unlocked.",
-      "Celebrating the work nobody saw."
+      "Another level unlocked."
     ],
     place: [
       "Made it happen in {place}.",
@@ -319,13 +250,7 @@ const OCCASIONS = {
   birthday: {
     label: "Birthday",
     lines: [
-      "Another trip around the sun, and I'm still shining.",
-      "Birthday mode: on.",
-      "New age, same energy, better taste.",
-      "Cake first, questions later.",
-      "Feeling grateful, feeling loved, feeling another year older.",
-      "Birthday me is the best me.",
-      "Level up, loading complete."
+      "Feeling grateful, feeling loved, feeling another year older."
     ],
     place: [
       "Celebrating in {place}.",
@@ -335,9 +260,8 @@ const OCCASIONS = {
   food: {
     label: "Food / drinks",
     lines: [
-      "Table for one, thank you.",
+      "Table for one.",
       "Good food, better company.",
-      "Reservation made, standards high.",
       "Eat well, live well."
     ],
     place: [
@@ -348,8 +272,6 @@ const OCCASIONS = {
   back: {
     label: "Been a minute",
     lines: [
-      "Been a minute, still got it.",
-      "Missed me? Don't answer that.",
       "Gone quiet, not gone."
     ],
     place: [
@@ -361,11 +283,8 @@ const OCCASIONS = {
     label: "Outfit / fit",
     lines: [
       "The fit did the talking.",
-      "Fit check, passed.",
-      "Got dressed, got confident.",
-      "When the outfit comes together just right.",
-      "Wearing the vibe today.",
-      "If the fit works, the day works."
+      "Fit check.",
+      "Wearing the vibe today."
     ],
     place: [
       "Today's fit, brought to you by {place}.",
@@ -388,7 +307,7 @@ const BANK = [
   [ "Part of the game", [ "mysterious", "confident" ], [] ],
   [ "Boston's finest", [ "confident", "sentimental" ], [ "because", "outfit" ] ],
   [ "Birth of the cool", [ "confident" ], [ "birthday", "outfit" ] ],
-  [ "Lisan Al Gaib", [ "mysterious" ], [] ],
+  [ "Lisan Al Gaib", [ "funny" ], [] ],
   [ "Simple as that", [ "clean", "soft" ], [] ],
   [ "A beautiful mind", [ "sentimental", "confident" ], [] ],
   [ "Due at 11:59", [ "funny" ], [ "back", "milestone" ] ],
@@ -399,7 +318,7 @@ const BANK = [
   [ "Work hard, fit harder", [ "confident", "funny" ], [ "outfit" ] ],
   [ "Second to none", [ "confident" ], [ "milestone", "outfit" ] ],
   [ "It's nothing personal", [ "mysterious", "funny" ], [] ],
-  [ "Keep the family close", [ "sentimental" ], [ "dump", "birthday" ] ],
+  [ "Keep the family close", [ "drake" ], [ "dump", "birthday" ] ],
   [ "Currently", [ "clean", "soft" ], [ "dump", "because" ] ],
   [ "Live and direct", [ "confident" ], [ "night", "update" ] ],
   [ "Thank me later", [ "confident", "funny" ], [] ],
@@ -407,16 +326,15 @@ const BANK = [
   [ "Nothing was the same", [ "sentimental", "mysterious" ], [ "update", "milestone" ] ],
   [ "Not worried about fitting in when you're custom made", [ "confident" ], [ "outfit" ] ],
   [ "No rain, no flowers", [ "sentimental", "soft" ], [ "milestone", "update" ] ],
-  [ "8 more than 92", [ "confident", "funny" ], [] ],
+  [ "8 more than 92", [ "confident", "funny", "drake" ], [] ],
   [ "Water your flowers", [ "soft", "sentimental", "clean" ], [ "because", "update" ] ],
   [ "Thought it was luck, then I did it again", [ "confident" ], [ "milestone" ] ],
   [ "Used to this", [ "confident" ], [ "milestone", "night" ] ],
   [ "Euro stepping like Ginobili did", [ "funny", "confident" ], [ "trip" ] ],
   [ "Not new to this", [ "confident" ], [ "milestone", "night" ] ],
-  [ "Burning bread like I'm making toast", [ "funny" ], [ "food", "because" ] ],
   [ "Au revoir", [ "funny", "mysterious" ], [ "trip", "night" ] ],
   [ "Ls come with a V", [ "funny" ], [ "milestone", "update" ] ],
-  [ "Championship celebrations during regular season", [ "confident", "funny" ], [ "milestone", "night", "birthday" ] ],
+  [ "Championship celebrations during regular season", [ "drake", "funny" ], [ "milestone", "night", "birthday" ] ],
   [ "Got a nice ring to it", [ "funny", "confident" ], [ "milestone", "update" ] ],
   [ "Put a ring on it", [ "funny", "confident" ], [ "milestone", "update" ] ],
   [ "Top striker like Mbappé", [ "confident", "funny" ], [ "outfit", "milestone" ] ],
@@ -502,7 +420,6 @@ const BANK = [
   [ "Photo buffet", [ "funny", "creative" ], [ "dump", "food" ] ],
   [ "Random but me", [ "funny", "soft" ], [ "dump", "because" ] ],
   [ "Random but mine", [ "funny", "soft" ], [ "dump", "because" ] ],
-  [ "Exactly where I want to be", [ "sentimental", "confident", "scenery" ], [ "trip", "update", "because" ] ],
   [ "Different air", [ "scenery", "soft" ], [ "trip" ] ],
   [ "Just me", [ "clean", "mysterious" ], [ "because", "outfit" ] ],
   [ "Nothing to explain", [ "mysterious", "confident" ], [ "because", "outfit", "update" ] ],
@@ -515,7 +432,7 @@ const BANK = [
   [ "Flower child", [ "soft", "scenery", "creative" ], [ "because", "outfit", "trip" ] ],
   [ "This season", [ "clean", "confident" ], [ "outfit", "update" ] ],
   [ "Middle of the ocean", [ "scenery", "mysterious" ], [ "trip" ] ],
-  [ "Mindful of it all", [ "soft", "sentimental" ], [ "because", "update", "trip" ] ],
+  [ "Mindful of it all", [ "drake", "sentimental" ], [ "because", "update", "trip" ] ],
   // Group / scenery / creative
   [ "Made it out the group chat", [ "group", "funny" ], [ "trip", "night" ] ],
   [ "Better together", [ "group", "sentimental" ], [ "dump", "birthday", "trip", "night" ] ],
@@ -553,20 +470,18 @@ const BANK = [
   [ "Push-Ups", [ "drake" ], [ "outfit", "because" ] ],
   [ "Glow", [ "drake" ], [ "outfit", "birthday", "dump" ] ],
   [ "Mothballs", [ "drake" ], [ "back" ] ],
-  [ "8AM in Charlotte", [ "drake" ], [ "trip", "because" ] ],
+  [ "8AM in ___", [ "drake" ], [ "trip", "because" ] ],
   [ "Evil Ways", [ "drake" ], [ "night", "outfit" ] ],
   [ "Which One", [ "drake" ], [ "outfit", "night" ] ],
   [ "Greedy", [ "drake" ], [ "milestone", "food", "birthday" ] ],
   [ "Search and Rescue", [ "drake" ], [ "update", "back" ] ],
   [ "What Will Pluto Do", [ "drake" ], [ "because", "update" ] ],
   [ "Miss Me", [ "drake" ], [ "back", "trip" ] ],
-  [ "CN Tower", [ "drake" ], [ "trip", "night" ] ],
   [ "30 for 30", [ "drake" ], [ "milestone", "update" ] ],
   [ "Nokia", [ "drake" ], [ "dump", "back" ] ],
   [ "Burning Bridges", [ "drake" ], [ "update" ] ],
   [ "Make Them Remember", [ "drake" ], [ "milestone", "update" ] ],
   [ "Whisper My Name", [ "drake" ], [ "night", "outfit" ] ],
-  [ "Bees on the Table", [ "drake" ], [ "milestone" ] ],
   [ "Shebang", [ "drake" ], [ "night", "dump" ] ],
   [ "Make Them Pay", [ "drake" ], [ "milestone", "update" ] ],
   [ "Lil Birdie", [ "drake" ], [ "because", "dump" ] ],
@@ -576,7 +491,6 @@ const BANK = [
   [ "Her Not There", [ "drake" ], [ "because", "dump" ] ],
   [ "Raining in Houston", [ "drake" ], [ "trip", "dump" ] ],
   [ "Georgia Interlude", [ "drake" ], [ "trip", "because" ] ],
-  [ "Gimme a Hug", [ "drake" ], [ "birthday", "dump" ] ],
   [ "Poppy's Home", [ "drake" ], [ "birthday", "back" ] ],
   [ "Sneakin'", [ "drake" ], [ "night" ] ],
   [ "Free", [ "drake" ], [ "update", "trip" ] ],
@@ -588,24 +502,19 @@ const BANK = [
   [ "Brand New", [ "drake" ], [ "update", "outfit", "birthday" ] ],
   [ "The Calm", [ "drake" ], [ "because", "dump" ] ],
   [ "Uptown", [ "drake" ], [ "night", "outfit" ] ],
-  [ "Whole Phase", [ "drake" ], [ "dump", "because" ] ],
   [ "Road Trips", [ "drake" ], [ "trip" ] ],
   [ "Fort Worth", [ "drake" ], [ "trip", "dump" ] ],
   [ "Outside", [ "drake" ], [ "night", "trip" ] ],
   [ "Quiet on the surface, loud in the ledger", [ "drake" ], [ "milestone", "update" ] ],
-  [ "Eyes forward, circle tight", [ "drake" ], [ "dump", "update" ] ],
   [ "Reflecting, but never going backward", [ "drake" ], [ "update", "birthday" ] ],
-  [ "Late nights built this early version of me", [ "drake" ], [ "night", "update" ] ],
   [ "Kept it simple and kept my word", [ "drake" ], [ "because", "update" ] ],
   [ "Home is wherever the people are", [ "drake" ], [ "trip", "dump", "birthday" ] ],
   [ "Made the distance look easy", [ "drake" ], [ "trip", "milestone" ] ],
   [ "Still here, still different", [ "drake" ], [ "back", "update" ] ],
   [ "I stay ready so I don't have to get ready", [ "drake" ], [ "outfit", "milestone" ] ],
-  [ "Calm on the outside, calculating on the inside", [ "drake" ], [ "outfit", "night" ] ],
   [ "The people I keep close know the full story", [ "drake" ], [ "dump", "birthday" ] ],
-  [ "Soft heart, sharp calendar", [ "drake" ], [ "because", "update" ] ],
   [ "Counting wins, not likes", [ "drake" ], [ "milestone", "back" ] ],
-  [ "Aged well, never watered down", [ "drake" ], [ "birthday", "food", "night" ] ],
+  [ "Aged well", [ "drake" ], [ "birthday", "food", "night" ] ],
   [ "Straight, no chaser", [ "drake" ], [ "night", "food", "outfit" ] ],
   [ "Smooth on purpose", [ "drake" ], [ "outfit", "night", "because" ] ],
   [ "Proof I'm doing fine", [ "drake" ], [ "night", "food", "update" ] ],
@@ -637,7 +546,6 @@ const BANK = [
   [ "Establish the run", [ "confident", "funny" ], [ "milestone", "update" ] ],
   [ "Run the damn ball", [ "confident", "funny" ], [ "milestone", "update" ] ],
   [ "Is this the dagger?", [ "confident", "funny" ], [ "milestone", "night" ] ],
-  [ "An offer I couldn't refuse", [ "confident", "mysterious" ], [ "update", "outfit", "milestone" ] ],
   [ "Chopped cheddar", [ "funny" ], [ "food", "because" ] ],
   [ "Strictly business", [ "mysterious", "confident" ], [ "outfit", "update" ] ],
   [ "Guess the temp", [ "funny", "clean" ], [ "outfit", "trip", "dump" ] ],
@@ -735,7 +643,6 @@ const BANK = [
   [ "Same wavelength", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
   [ "Mutuals", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
   [ "Ride or die", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
-  [ "Brain cell sharing", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
   [ "Unsupervised", [ "group", "funny" ], [ "dump", "night", "trip", "birthday" ] ],
   [ "Light work", [ "confident", "funny" ], [ "milestone", "update" ] ],
   [ "Right on schedule", [ "confident", "funny" ], [ "milestone", "update" ] ],
@@ -770,8 +677,6 @@ const BANK = [
   [ "Red eye", [ "funny", "mysterious" ], [ "trip" ] ],
   // Batch 3 (gap fillers)
   [ "Turning chaos into something worth framing.", [ "creative" ], [ "because" ] ],
-  [ "In the middle of making something out of nothing.", [ "creative" ], [ "update" ] ],
-  [ "Late nights, rough drafts, and one good idea.", [ "creative" ], [ "update" ] ],
   [ "Trusting the process before it makes sense.", [ "creative" ], [ "milestone" ] ],
   [ "Proof that I've been busy.", [ "creative" ], [ "dump" ] ],
   [ "No filter needed in ___.", [ "scenery" ], [ "trip" ] ],
@@ -781,17 +686,12 @@ const BANK = [
   [ "Wishing I could stay right here.", [ "scenery" ], [ "trip" ] ],
   [ "Unmatched energy with the best company.", [ "group" ], [ "night" ] ],
   [ "Core memories with my favorite people.", [ "group" ], [ "dump" ] ],
-  [ "We don't get together often, but when we do...", [ "group" ], [ "back" ] ],
   [ "Take us back to ___.", [ "group" ], [ "trip" ] ],
-  [ "Always a good time when we're all in one room.", [ "group" ], [ "birthday" ] ],
   [ "I didn't know how much I needed this day.", [ "sentimental" ], [ "because" ] ],
   [ "Holding onto this version of life for a little while.", [ "sentimental" ], [ "update" ] ],
   [ "Grateful for the quiet wins.", [ "sentimental" ], [ "milestone" ] ],
-  [ "A year older, a lot more grateful.", [ "sentimental" ], [ "birthday" ] ],
-  [ "Some places just feel like home.", [ "sentimental" ], [ "trip" ] ],
+  [ "A year more, even more grateful.", [ "sentimental" ], [ "birthday" ] ],
   [ "The best meal I've had in ___.", [ "scenery" ], [ "food" ] ],
-  [ "Came for the food, stayed for the vibe.", [ "soft" ], [ "food" ] ],
-  [ "Yes, I ordered dessert.", [ "funny" ], [ "food" ] ],
   [ "Table for one (or too many plates).", [ "confident" ], [ "food" ] ],
   [ "First round's on me.", [ "group" ], [ "food" ] ],
   [ "Silver Surfer", [ "confident", "funny" ], [ "outfit", "dump" ] ],
@@ -815,10 +715,6 @@ const BANK = [
   [ "🕯️🍷", [ "mysterious", "soft", "clean" ], [ "night", "food" ] ],
   [ "👯‍♂️", [ "group" ], [ "dump", "night", "birthday" ] ],
   [ "🎞️🖤", [ "creative", "mysterious" ], [ "dump" ] ],
-  [ "📸✨", [ "clean", "creative" ], [ "dump" ] ],
-  [ "🎨🧠", [ "creative" ], [ "dump", "update" ] ],
-  [ "📝💡", [ "creative" ], [ "dump", "update" ] ],
-  [ "🎬🍿", [ "creative", "confident" ], [ "dump", "because" ] ],
   [ "🍝🍷", [ "soft", "group" ], [ "food", "night", "trip" ] ],
   [ "☕🥐", [ "soft", "clean" ], [ "food", "because" ] ],
   [ "🍸🫒", [ "confident", "mysterious" ], [ "food", "night" ] ],
@@ -829,7 +725,20 @@ const BANK = [
   [ "⭐⭐⭐⭐⭐", [ "confident", "funny" ], [ "food", "trip", "dump", "milestone" ] ],
   [ "🍷🍷", [ "soft", "group" ], [ "food", "night" ] ],
   [ "🧊🧊", [ "confident", "mysterious" ], [ "outfit", "night" ] ],
-  [ "Scenes", [ "creative", "scenery" ], [ "dump", "trip" ] ]
+  [ "Scenes", [ "creative", "scenery" ], [ "dump", "trip" ] ],
+  // From Miles's edits
+  [ "Big fan of them", [ "group", "funny" ], [ "dump", "because", "birthday" ] ],
+  [ "Eyes on me", [ "confident", "funny" ], [ "outfit", "dump", "night" ] ],
+  [ "All American", [ "confident" ], [ "outfit", "milestone" ] ],
+  [ "Legend... wait for it... dary", [ "funny" ], [ "milestone", "birthday", "outfit" ] ],
+  [ "Postcards", [ "funny", "scenery" ], [ "trip" ] ],
+  [ "Something worth framing", [ "creative" ], [ "because", "dump" ] ],
+  [ "Phase 4", [ "confident", "mysterious" ], [ "update", "milestone", "dump" ] ],
+  [ "My own company", [ "soft", "clean" ], [ "because", "trip", "food" ] ],
+  [ "Do or do not, no try", [ "confident", "funny" ], [ "milestone", "update" ] ],
+  [ "Been a minute", [ "funny", "confident" ], [ "back" ] ],
+  [ "Something out of nothing", [ "creative" ], [ "update" ] ],
+  [ "My people, my favorite place", [ "group" ], [ "trip", "dump" ] ]
 ]
 
 // Lines in Miles's style that use a place or a color.
@@ -865,8 +774,7 @@ const COLOR_STYLE_LINES = [
   "{color} is my color",
   "Feeling {color}",
   "Seeing {color}",
-  "{color} era, no notes",
-  "{color} + white"
+  "{color} era, no notes"
 ]
 
 const COLORS = {
