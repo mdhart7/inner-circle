@@ -46,6 +46,7 @@ const VIBES = {
       "Not here to blend in.",
       "You wouldn't understand, and that's okay.",
       "I know exactly who I am.",
+      "Main character energy, no apologies.",
       "Bet on me, you'll win.",
       "They'll catch up.",
       "Calm, cool, collected.",
@@ -482,8 +483,9 @@ const BANK = [
   [ "Burning Bridges", [ "drake" ], [ "update" ] ],
   [ "Make Them Remember", [ "drake" ], [ "milestone", "update" ] ],
   [ "Whisper My Name", [ "drake" ], [ "night", "outfit" ] ],
-  [ "Shebang", [ "drake" ], [ "night", "dump" ] ],
+  [ "Shabang", [ "drake" ], [ "night", "dump" ] ],
   [ "Make Them Pay", [ "drake" ], [ "milestone", "update" ] ],
+  [ "Good ones go", [ "drake" ], [] ],
   [ "Lil Birdie", [ "drake" ], [ "because", "dump" ] ],
   [ "National Treasures", [ "drake" ], [ "outfit", "milestone", "dump" ] ],
   [ "Dust", [ "drake" ], [ "back", "update" ] ],
@@ -774,7 +776,9 @@ const COLOR_STYLE_LINES = [
   "{color} is my color",
   "Feeling {color}",
   "Seeing {color}",
-  "{color} era, no notes"
+  "{color} era, no notes",
+  "{color} + __",
+  "{color} and __"
 ]
 
 const COLORS = {
