@@ -46,7 +46,7 @@ const VIBES = {
       "Not here to blend in.",
       "You wouldn't understand, and that's okay.",
       "I know exactly who I am.",
-      "Main character energy, no apologies.",
+      "No apologies.",
       "Bet on me, you'll win.",
       "They'll catch up.",
       "Calm, cool, collected.",
